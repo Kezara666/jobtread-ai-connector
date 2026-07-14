@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>JobTread AI Connector</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 640px; margin: 40px auto; padding: 0 16px; }
+  #status { margin-bottom: 16px; padding: 8px 12px; border-radius: 6px; font-size: 14px; }
+  #status.ok { background: #e6f4ea; color: #1e7e34; }
+  #status.no { background: #fdecea; color: #b71c1c; }
+  #log { border: 1px solid #ddd; border-radius: 8px; padding: 12px; min-height: 300px; margin-bottom: 12px; white-space: pre-wrap; }
+  .msg { margin-bottom: 10px; }
+  .msg b { display: block; font-size: 12px; color: #666; margin-bottom: 2px; }
+  form { display: flex; gap: 8px; }
+  input { flex: 1; padding: 8px; }
+  button { padding: 8px 16px; }
+  a.connect { display: inline-block; margin-left: 8px; }
+</style>
+</head>
+<body>
+  <h2>JobTread AI Connector</h2>
+  <div id="status">Checking connection…</div>
+  <div id="log"></div>
+  <form id="form">
+    <input id="input" placeholder="Ask about your JobTread jobs, budgets, tasks…" autocomplete="off" />
+    <button type="submit">Send</button>
+  </form>
+
+  <script>
+    const statusEl = document.getElementById('status');
+    const logEl = document.getElementById('log');
+    const formEl = document.getElementById('form');
+    const inputEl = document.getElementById('input');
+    const history = [];
+
+    async function refreshStatus() {
+      const res = await fetch('/status');
+      const { connected } = await res.json();
+      if (connected) {
+        statusEl.textContent = 'Connected to JobTread.';
+        statusEl.className = 'ok';
+      } else {
+        statusEl.innerHTML = 'Not connected to JobTread. <a class="connect" href="/connect">Connect now</a>';
+        statusEl.className = 'no';
+      }
+    }
+
+    function appendMessage(role, text) {
+      const div = document.createElement('div');
+      div.className = 'msg';
+      div.innerHTML = `<b>${role}</b>${text}`;
+      logEl.appendChild(div);
+      logEl.scrollTop = logEl.scrollHeight;
+    }
+
+    formEl.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const text = inputEl.value.trim();
+      if (!text) return;
+      inputEl.value = '';
+      history.push({ role: 'user', content: text });
+      appendMessage('you', text);
+
+      const res = await fetch('/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ messages: history }),
+      });
+      const data = await res.json();
+      if (data.error) {
+        appendMessage('error', data.error);
+        return;
+      }
+      history.push({ role: 'assistant', content: data.text });
+      appendMessage('claude', data.text);
+      if (data.toolCalls?.length) {
+        appendMessage('mcp tools called', data.toolCalls.map((t) => t.name).join(', '));
+      }
+    });
+
+    refreshStatus();
+  </script>
+</body>
+</html>
