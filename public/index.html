@@ -14,7 +14,6 @@
   form { display: flex; gap: 8px; }
   input { flex: 1; padding: 8px; }
   button { padding: 8px 16px; }
-  a.connect { display: inline-block; margin-left: 8px; }
 </style>
 </head>
 <body>
@@ -40,7 +39,7 @@
         statusEl.textContent = 'Connected to JobTread.';
         statusEl.className = 'ok';
       } else {
-        statusEl.innerHTML = 'Not connected to JobTread. <a class="connect" href="/connect">Connect now</a>';
+        statusEl.textContent = 'Not connected. Set JOBTREAD_GRANT_KEY in your .env file and restart the server.';
         statusEl.className = 'no';
       }
     }
