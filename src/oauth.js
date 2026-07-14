@@ -8,7 +8,7 @@ const {
   REDIRECT_URI,
 } = process.env;
 
-// In-memory map of state -> PKCE verifier, for the duration of one auth attempt.
+// In-memory map of state -> { verifier, sessionId }, for the duration of one auth attempt.
 const pendingAuth = new Map();
 
 function base64url(buffer) {
@@ -52,11 +52,11 @@ export async function ensureClient() {
   return client;
 }
 
-export async function buildAuthorizeUrl() {
+export async function buildAuthorizeUrl(sessionId) {
   const client = await ensureClient();
   const { verifier, challenge } = makePkcePair();
   const state = base64url(crypto.randomBytes(16));
-  pendingAuth.set(state, verifier);
+  pendingAuth.set(state, { verifier, sessionId });
 
   const url = new URL(JOBTREAD_AUTHORIZE_URL);
   url.searchParams.set('response_type', 'code');
@@ -70,11 +70,12 @@ export async function buildAuthorizeUrl() {
 }
 
 export async function handleCallback(code, state) {
-  const verifier = pendingAuth.get(state);
-  if (!verifier) {
+  const pending = pendingAuth.get(state);
+  if (!pending) {
     throw new Error('Unknown or expired state parameter — start the connect flow again.');
   }
   pendingAuth.delete(state);
+  const { verifier, sessionId } = pending;
 
   const client = await ensureClient();
 
@@ -98,14 +99,14 @@ export async function handleCallback(code, state) {
   }
 
   const tokens = await res.json();
-  tokenStore.write({
+  tokenStore.write(sessionId, {
     ...tokens,
     obtained_at: Date.now(),
   });
   return tokens;
 }
 
-async function refreshAccessToken(refreshToken) {
+async function refreshAccessToken(sessionId, refreshToken) {
   const client = await ensureClient();
 
   const body = new URLSearchParams({
@@ -131,18 +132,18 @@ async function refreshAccessToken(refreshToken) {
     refresh_token: tokens.refresh_token ?? refreshToken,
     obtained_at: Date.now(),
   };
-  tokenStore.write(merged);
+  tokenStore.write(sessionId, merged);
   return merged;
 }
 
-export function isConnected() {
-  return !!tokenStore.read()?.access_token;
+export function isConnected(sessionId) {
+  return !!tokenStore.read(sessionId)?.access_token;
 }
 
-// Returns a currently-valid access token, refreshing it first if it's expired
-// (or about to expire in the next 60s).
-export async function getValidAccessToken() {
-  const tokens = tokenStore.read();
+// Returns a currently-valid access token for this session, refreshing it
+// first if it's expired (or about to expire in the next 60s).
+export async function getValidAccessToken(sessionId) {
+  const tokens = tokenStore.read(sessionId);
   if (!tokens?.access_token) {
     throw new Error('Not connected to JobTread yet. Visit /connect first.');
   }
@@ -152,7 +153,7 @@ export async function getValidAccessToken() {
   const aboutToExpire = expiresInMs > 0 && Date.now() > expiresAt - 60_000;
 
   if (aboutToExpire && tokens.refresh_token) {
-    const refreshed = await refreshAccessToken(tokens.refresh_token);
+    const refreshed = await refreshAccessToken(sessionId, tokens.refresh_token);
     return refreshed.access_token;
   }
 
