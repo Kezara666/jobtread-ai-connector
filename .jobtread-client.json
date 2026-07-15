@@ -1,0 +1,6 @@
+{
+  "client_id": "22ParxKQFvAd",
+  "redirect_uris": [
+    "http://localhost:8787/oauth/callback"
+  ]
+}

@@ -50,9 +50,29 @@ app.post('/chat', async (req, res) => {
       .map((block) => block.text)
       .join('\n');
 
+    const toolResultsById = new Map(
+      response.content
+        .filter((block) => block.type === 'mcp_tool_result')
+        .map((block) => [block.tool_use_id, block]),
+    );
+
     const toolCalls = response.content
       .filter((block) => block.type === 'mcp_tool_use')
-      .map((block) => ({ name: block.name, input: block.input }));
+      .map((block) => {
+        const result = toolResultsById.get(block.id);
+        return {
+          id: block.id,
+          name: block.name,
+          serverName: block.server_name,
+          input: block.input ?? null,
+          result: result
+            ? {
+                isError: Boolean(result.is_error),
+                content: result.content ?? null,
+              }
+            : null,
+        };
+      });
 
     res.json({ text, toolCalls, stopReason: response.stop_reason });
   } catch (err) {
@@ -62,7 +82,7 @@ app.post('/chat', async (req, res) => {
 
 const port = process.env.PORT || 8787;
 app.listen(port, () => {
-  console.log(`JobTread AI Connector running at http://localhost:${port}`);
+  console.log(`Jetcrew AI Connector (JobTread) running at http://localhost:${port}`);
   if (!JOBTREAD_GRANT_KEY) {
     console.log('Set JOBTREAD_GRANT_KEY in your .env file to connect to JobTread.');
   }
