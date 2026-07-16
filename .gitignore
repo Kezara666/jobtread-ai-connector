@@ -3,3 +3,4 @@ node_modules/
 .jobtread-tokens.json
 .jobtread-tokens/
 .jobtread-client.json
+logs/
