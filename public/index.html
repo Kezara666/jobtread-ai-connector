@@ -327,6 +327,66 @@
     max-width: min(92%, 560px);
   }
 
+  .reasoning {
+    width: 100%;
+    border-left: 2px solid rgba(22, 58, 95, 0.14);
+    padding-left: 12px;
+    margin-bottom: 2px;
+  }
+
+  .reasoning summary {
+    cursor: pointer;
+    list-style: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--muted);
+    user-select: none;
+    transition: color 0.15s ease;
+  }
+
+  .reasoning summary:hover { color: var(--ink-soft); }
+  .reasoning summary::-webkit-details-marker { display: none; }
+
+  .reasoning summary::after {
+    content: "▸";
+    font-size: 0.7rem;
+    transition: transform 0.15s ease;
+  }
+
+  .reasoning[open] summary::after { transform: rotate(90deg); }
+
+  .reasoning .reasoning-body {
+    padding-top: 8px;
+    display: grid;
+    gap: 10px;
+  }
+
+  .reasoning p {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .reasoning p.note {
+    color: var(--ink);
+    padding-left: 10px;
+    border-left: 2px solid rgba(47, 111, 237, 0.3);
+  }
+
+  .reasoning .redacted {
+    font-style: italic;
+    color: var(--muted);
+    font-size: 0.82rem;
+  }
+
   .tool-card {
     background: rgba(22, 58, 95, 0.05);
     border: 1px solid rgba(22, 58, 95, 0.12);
@@ -679,7 +739,7 @@
       empty.className = 'empty';
       empty.innerHTML = `
         <h2>Start with a question</h2>
-        <p>I’ll look up live JobTread data through MCP tools instead of guessing.</p>
+        <p>I’ll look up live JobTread data through the Pave API instead of guessing.</p>
         <div class="suggestions"></div>
       `;
       const list = empty.querySelector('.suggestions');
@@ -720,7 +780,34 @@
       }
     }
 
-    function appendMessage({ role, text, tools, stopReason }) {
+    function buildReasoning(thinking) {
+      const details = document.createElement('details');
+      details.className = 'reasoning';
+
+      const summary = document.createElement('summary');
+      summary.textContent = 'Reasoning';
+      details.appendChild(summary);
+
+      const body = document.createElement('div');
+      body.className = 'reasoning-body';
+
+      for (const step of thinking) {
+        const p = document.createElement('p');
+        if (step.type === 'redacted') {
+          p.className = 'redacted';
+          p.textContent = 'A portion of this reasoning was encrypted and cannot be displayed.';
+        } else {
+          if (step.type === 'note') p.className = 'note';
+          p.textContent = step.text;
+        }
+        body.appendChild(p);
+      }
+
+      details.appendChild(body);
+      return details;
+    }
+
+    function appendMessage({ role, text, thinking, tools, stopReason }) {
       ensureThread();
       const wrap = document.createElement('div');
       wrap.className = `msg ${role}`;
@@ -746,7 +833,9 @@
         bubble.textContent = text;
       }
 
-      wrap.append(roleEl, bubble);
+      wrap.append(roleEl);
+      if (thinking?.length) wrap.appendChild(buildReasoning(thinking));
+      wrap.appendChild(bubble);
 
       if (tools?.length) {
         const toolsEl = document.createElement('div');
@@ -766,7 +855,7 @@
           metaEl.className = 'tool-meta';
           metaEl.textContent = tool.serverName
             ? `${tool.serverName}${tool.result?.isError ? ' · error' : ''}`
-            : (tool.result?.isError ? 'error' : 'MCP tool');
+            : (tool.result?.isError ? 'error' : 'Pave tool');
           summary.append(nameEl, metaEl);
 
           const body = document.createElement('div');
@@ -848,6 +937,7 @@
         appendMessage({
           role: 'assistant',
           text: reply,
+          thinking: data.thinking || [],
           tools: data.toolCalls || [],
           stopReason: data.stopReason,
         });
