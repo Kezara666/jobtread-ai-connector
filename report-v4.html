@@ -1,0 +1,838 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>JobTread checklist — v4</title>
+<style>
+  body { font: 14px/1.5 -apple-system, system-ui, sans-serif; margin: 32px; color: #16233a; background: #f6f8fb; }
+  h1 { font-size: 20px; margin-bottom: 4px; }
+  .sub { color: #6b7f96; margin: 0 0 20px; }
+  .cards { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+  .card { background: #fff; border: 1px solid #dbe3ee; border-radius: 10px; padding: 12px 16px; min-width: 120px; }
+  .card .v { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+  .card .k { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: #6b7f96; margin-top: 2px; }
+  .card .s { font-size: 11px; color: #8a93a5; margin-top: 4px; }
+  table { border-collapse: collapse; width: 100%; background: #fff; }
+  th, td { border: 1px solid #dbe3ee; padding: 10px; vertical-align: top; text-align: left; }
+  th { background: #eef3fa; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; position: sticky; top: 0; }
+  .meta { width: 165px; }
+  .id { font-family: ui-monospace, Menlo, monospace; font-size: 12px; font-weight: 700; word-break: break-all; }
+  .tag { color: #6b7f96; font-size: 12px; margin-top: 4px; }
+  .status { margin-top: 8px; font-size: 11px; font-weight: 700; display: inline-block; padding: 2px 8px; border-radius: 999px; }
+  .status.ok { background: #e3f2e8; color: #1f6b3a; }
+  .status.bad { background: #fbe6ea; color: #8a3a4a; }
+  .status.skip { background: #eef1f6; color: #6b7f96; }
+  .prompt { width: 260px; font-size: 13px; }
+  .tools { margin-top: 8px; font-family: ui-monospace, Menlo, monospace; font-size: 11px; color: #6b7f96; word-break: break-word; }
+  .cmp { width: 165px; }
+  .grp { margin-bottom: 10px; }
+  .lbl { font-size: 10px; text-transform: uppercase; letter-spacing: .05em; color: #8a93a5; font-weight: 700; margin-bottom: 3px; }
+  .m { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; padding: 1px 0; }
+  .m span { color: #6b7f96; }
+  .m b { font-variant-numeric: tabular-nums; }
+  .m.good b { color: #1f6b3a; }
+  .m.bad b { color: #8a3a4a; }
+  .delta { margin-top: 4px; font-size: 12px; font-weight: 700; }
+  .delta.good { color: #1f6b3a; }
+  .delta.bad { color: #8a3a4a; }
+  .nobase { font-size: 11px; color: #8a93a5; font-style: italic; }
+  .nobase span { font-size: 10px; }
+  .shot { width: 30%; }
+  .shot img { width: 100%; border: 1px solid #dbe3ee; border-radius: 6px; display: block; }
+  .shot a { display: block; max-height: 620px; overflow-y: auto; border-radius: 6px; }
+  .none { color: #8a93a5; font-size: 12px; font-style: italic; }
+</style>
+<h1>JobTread Tool Verification — v4 vs v3</h1>
+<p class="sub">69 row(s) re-run · generated 2026-09-08T06:21:53.229Z</p>
+<div class="cards">
+  <div class="card"><div class="v">69</div><div class="k">rows re-run</div><div class="s">69 OK</div></div>
+  <div class="card"><div class="v">695</div><div class="k">tool calls</div><div class="s">116 failed · 16.7%</div></div>
+  <div class="card"><div class="v">590</div><div class="k">turns</div><div class="s">8.6 avg/row</div></div>
+  <div class="card"><div class="v">58m</div><div class="k">total time</div><div class="s">51s avg/row</div></div>
+  <div class="card"><div class="v">48</div><div class="k">caught locally</div><div class="s">rejected pre-flight</div></div>
+  <div class="card"><div class="v">10</div><div class="k">schema fallbacks</div><div class="s">expected 0</div></div>
+</div>
+<table>
+  <tr><th>Tool</th><th>Prompt</th><th>Metrics</th><th>Original</th><th>v4</th></tr>
+<tr>
+  <td class="meta">
+    <div class="id">jobtread.list_jobs</div>
+    <div class="tag">Jobs · R</div>
+    <div class="status ok">OK</div>
+  </td>
+  <td class="prompt">List all jobs in JobTread, including both open and closed jobs, with the newest jobs first. Include the job location and relevant dates for each job.<div class="tools">pave_schema_expand, pave_query</div></td>
+  <td class="cmp"><div class="grp"><div class="lbl">after</div><div class="m "><span>tool calls</span><b>5</b></div><div class="m bad"><span>failed</span><b>1</b></div><div class="m "><span>turns</span><b>6</b></div><div class="m "><span>time</span><b>21.4s</b></div><div class="m good"><span>caught local</span><b>1</b></div></div><div class="grp"><div class="lbl">previous sweep (v3)</div><div class="m "><span>tool calls</span><b>5</b></div><div class="m "><span>failed</span><b>0</b></div><div class="m "><span>turns</span><b>5</b></div><div class="m "><span>time</span><b>22.1s</b></div><div class="delta good">-0.7s (-3%)</div></div></td>
+  <td class="shot"><a href="screenshots/jobtread.list_jobs.png" target="_blank"><img src="screenshots/jobtread.list_jobs.png" loading="lazy" alt=""></a></td>
+  <td class="shot"><a href="screenshots-v4/jobtread.list_jobs.png" target="_blank"><img src="screenshots-v4/jobtread.list_jobs.png" loading="lazy" alt=""></a></td>
+</tr>
+<tr>
+  <td class="meta">
+    <div class="id">jobtread.get_job</div>
+    <div class="tag">Jobs · R</div>
+    <div class="status ok">OK</div>
+  </td>
+  <td class="prompt">Pull the 1 Main St. job from JobTread and I need the schedule and customer/homeowner details for that job.<div class="tools">pave_list_jobs, pave_schema_expand, pave_query, pave_schema_search</div></td>
+  <td class="cmp"><div class="grp"><div class="lbl">after</div><div class="m "><span>tool calls</span><b>17</b></div><div class="m bad"><span>failed</span><b>1</b></div><div class="m "><span>turns</span><b>11</b></div><div class="m "><span>time</span><b>69.8s</b></div><div class="m good"><span>caught local</span><b>1</b></div></div><div class="grp"><div class="lbl">previous sweep (v3)</div><div class="m "><span>tool calls</span><b>15</b></div><div class="m "><span>failed</span><b>1</b></div><div class="m "><span>turns</span><b>12</b></div><div class="m "><span>time</span><b>65.9s</b></div><div class="delta bad">+3.9s (6%)</div></div></td>
+  <td class="shot"><a href="screenshots/jobtread.get_job.png" target="_blank"><img src="screenshots/jobtread.get_job.png" loading="lazy" alt=""></a></td>
+  <td class="shot"><a href="screenshots-v4/jobtread.get_job.png" target="_blank"><img src="screenshots-v4/jobtread.get_job.png" loading="lazy" alt=""></a></td>
+</tr>
+<tr>
+  <td class="meta">
+    <div class="id">jobtread.create_job</div>
+    <div class="tag">Jobs · W</div>
+    <div class="status ok">OK</div>
+  </td>
+  <td class="prompt">Create a job in jobtread called &quot;Heritage Remodel&quot; with location Little Rock AR<div class="tools">pave_query</div></td>
+  <td class="cmp"><div class="grp"><div class="lbl">after</div><div class="m "><span>tool calls</span><b>1</b></div><div class="m good"><span>failed</span><b>0</b></div><div class="m "><span>turns</span><b>2</b></div><div class="m "><span>time</span><b>5.8s</b></div></div><div class="grp"><div class="lbl">previous sweep (v3)</div><div class="m "><span>tool calls</span><b>5</b></div><div class="m "><span>failed</span><b>0</b></div><div class="m "><span>turns</span><b>4</b></div><div class="m "><span>time</span><b>13.2s</b></div><div class="delta good">-7.4s (-56%)</div></div></td>
+  <td class="shot"><a href="screenshots/jobtread.create_job.png" target="_blank"><img src="screenshots/jobtread.create_job.png" loading="lazy" alt=""></a></td>
+  <td class="shot"><a href="screenshots-v4/jobtread.create_job.png" target="_blank"><img src="screenshots-v4/jobtread.create_job.png" loading="lazy" alt=""></a></td>
+</tr>
+<tr>
+  <td class="meta">
+    <div class="id">jobtread.update_job</div>
+    <div class="tag">Jobs · W</div>
+    <div class="status ok">OK</div>
+  </td>
+  <td class="prompt">Update the JobTread job 1 Main Street description to &quot;Full kitchen renovation with new cabinets and flooring&quot;<div class="tools">pave_list_jobs, pave_schema_expand, pave_query, pave_schema_search</div></td>
+  <td class="cmp"><div class="grp"><div class="lbl">after</div><div class="m "><span>tool calls</span><b>7</b></div><div class="m bad"><span>failed</span><b>1</b></div><div class="m "><span>turns</span><b>7</b></div><div class="m "><span>time</span><b>18.4s</b></div></div><div class="grp"><div class="lbl">previous sweep (v3)</div><div class="m "><span>tool calls</span><b>2</b></div><div class="m "><span>failed</span><b>0</b></div><div class="m "><span>turns</span><b>3</b></div><div class="m "><span>time</span><b>12.5s</b></div><div class="delta bad">+5.9s (47%)</div></div></td>
+  <td class="shot"><a href="screenshots/jobtread.update_job.png" target="_blank"><img src="screenshots/jobtread.update_job.png" loading="lazy" alt=""></a></td>
+  <td class="shot"><a href="screenshots-v4/jobtread.update_job.png" target="_blank"><img src="screenshots-v4/jobtread.update_job.png" loading="lazy" alt=""></a></td>
+</tr>
+<tr>
+  <td class="meta">
+    <div class="id">jobtread.list_schedule</div>
+    <div class="tag">Schedule &amp; To-Dos · R</div>
+    <div class="status ok">OK</div>
+  </td>
+  <td class="prompt">What's on the schedule for the 1 Main St. job this week and next week?<div class="tools">pave_query, pave_schema_expand</div></td>
+  <td class="cmp"><div class="grp"><div class="lbl">after</div><div class="m "><span>tool calls</span><b>4</b></div><div class="m good"><span>failed</span><b>0</b></div><div class="m "><span>turns</span><b>4</b></div><div class="m "><span>time</span><b>18s</b></div></div><div class="grp"><div class="lbl">previous sweep (v3)</div><div class="m "><span>tool calls</span><b>21</b></div><div class="m "><span>failed</span><b>5</b></div><div class="m "><span>turns</span><b>18</b></div><div class="m "><span>time</span><b>89.2s</b></div><div class="delta good">-71.2s (-80%)</div></div></td>
+  <td class="shot"><a href="screenshots/jobtread.list_schedule.png" target="_blank"><img src="screenshots/jobtread.list_schedule.png" loading="lazy" alt=""></a></td>
+  <td class="shot"><a href="screenshots-v4/jobtread.list_schedule.png" target="_blank"><img src="screenshots-v4/jobtread.list_schedule.png" loading="lazy" alt=""></a></td>
+</tr>
+<tr>
+  <td class="meta">
+    <div class="id">jobtread.update_schedule_item</div>
+    <div class="tag">Schedule &amp; To-Dos · W</div>
+    <div class="status ok">OK</div>
+  </td>
+  <td class="prompt">On 1 Main St. job schedule, push back the Permits task item by two days.<div class="tools">pave_list_jobs, pave_schema_expand, pave_query</div></td>
+  <td class="cmp"><div class="grp"><div class="lbl">after</div><div class="m "><span>tool calls</span><b>8</b></div><div class="m bad"><span>failed</span><b>3</b></div><div class="m "><span>turns</span><b>8</b></div><div class="m "><span>time</span><b>28.4s</b></div><div class="m good"><span>caught local</span><b>1</b></div></div><div class="grp"><div class="lbl">previous sweep (v3)</div><div class="m "><span>tool calls</span><b>9</b></div><div class="m "><span>failed</span><b>1</b></div><div class="m "><span>turns</span><b>9</b></div><div class="m "><span>time</span><b>35.4s</b></div><div class="delta good">-7.0s (-20%)</div></div></td>
+  <td class="shot"><a href="screenshots/jobtread.update_schedule_item.png" target="_blank"><img src="screenshots/jobtread.update_schedule_item.png" loading="lazy" alt=""></a></td>
+  <td class="shot"><a href="screenshots-v4/jobtread.update_schedule_item.png" target="_blank"><img src="screenshots-v4/jobtread.update_schedule_item.png" loading="lazy" alt=""></a></td>
+</tr>
+<tr>
+  <td class="meta">
+    <div class="id">jobtread.list_to_dos</div>
+    <div class="tag">Schedule &amp; To-Dos · R</div>
+    <div class="status ok">OK</div>
+  </td>
+  <td class="prompt">Show me all open to-dos for 1 Main St. Only include non-scheduled to-do items, and exclude any Gantt or schedule tasks.<div class="tools">pave_schema_expand, pave_schema_search, pave_query</div></td>
+  <td class="cmp"><div class="grp"><div class="lbl">after</div><div class="m "><span>tool calls</span><b>5</b></div><div class="m good"><span>failed</span><b>0</b></div><div class="m "><span>turns</span><b>4</b></div><div class="m "><span>time</span><b>20.2s</b></div></div><div class="grp"><div class="lbl">previous sweep (v3)</div><div class="m "><span>tool calls</span><b>7</b></div><div class="m "><span>failed</span><b>1</b></div><div class="m "><span>turns</span><b>6</b></div><div class="m "><span>time</span><b>32.7s</b></div><div class="delta good">-12.5s (-38%)</div></div></td>
+  <td class="shot"><a href="screenshots/jobtread.list_to_dos.png" target="_blank"><img src="screenshots/jobtread.list_to_dos.png" loading="lazy" alt=""></a></td>
+  <td class="shot"><a href="screenshots-v4/jobtread.list_to_dos.png" target="_blank"><img src="screenshots-v4/jobtread.list_to_dos.png" loading="lazy" alt=""></a></td>
+</tr>
+<tr>
+  <td class="meta">
+    <div class="id">jobtread.create_task</div>
+    <div class="tag">Schedule &amp; To-Dos · W</div>
+    <div class="status ok">OK</div>
+  </td>
+  <td class="prompt">Add a task to Job #2 &quot;1 Main St.&quot; (John) called &quot;Confirm cabinet measurements,&quot; due August 15, and assign it to Alex. Add a to-do on the Miller job to call the homeowner about the appliance delivery.<div class="tools">pave_list_jobs, pave_schema_expand, pave_schema_search, pave_query</div></td>
+  <td class="cmp"><div class="grp"><div class="lbl">after</div><div class="m "><span>tool calls</span><b>19</b></div><div class="m bad"><span>failed</span><b>4</b></div><div class="m "><span>turns</span><b>15</b></div><div class="m "><span>time</span><b>86.8s</b></div><div class="m good"><span>caught local</span><b>3</b></div></div><div class="grp"><div class="lbl">previous sweep (v3)</div><div class="m "><span>tool calls</span><b>21</b></div><div class="m "><span>failed</span><b>3</b></div><div class="m "><span>turns</span><b>14</b></div><div class="m "><span>time</span><b>109.1s</b></div><div class="delta good">-22.3s (-20%)</div></div></td>
+  <td class="shot"><a href="screenshots/jobtread.create_task.png" target="_blank"><img src="screenshots/jobtread.create_task.png" loading="lazy" alt=""></a></td>
+  <td class="shot"><a href="screenshots-v4/jobtread.create_task.png" target="_blank"><img src="screenshots-v4/jobtread.create_task.png" loading="lazy" alt=""></a></td>
+</tr>
+<tr>
+  <td class="meta">
+    <div class="id">jobtread.update_task</div>
+    <div class="tag">Schedule &amp; To-Dos · W</div>
+    <div class="status ok">OK</div>
+  </td>
+  <td class="prompt">For 1 Main St., update the Insulation task to 50% complete.<div class="tools">pave_query, pave_schema_expand, pave_list_jobs</div></td>
+  <td class="cmp"><div class="grp"><div class="lbl">after</div><div class="m "><span>tool calls</span><b>5</b></div><div class="m bad"><span>failed</span><b>1</b></div><div class="m "><span>turns</span><b>5</b></div><div class="m "><span>time</span><b>15.5s</b></div></div><div class="grp"><div class="lbl">previous sweep (v3)</div><div class="m "><span>tool calls</span><b>5</b></div><div class="m "><span>failed</span><b>0</b></div><div class="m "><span>turns</span><b>4</b></div><div class="m "><span>time</span><b>16.6s</b></div><div class="delta good">-1.1s (-7%)</div></div></td>
+  <td class="shot"><a href="screenshots/jobtread.update_task.png" target="_blank"><img src="screenshots/jobtread.update_task.png" loading="lazy" alt=""></a></td>
+  <td class="shot"><a href="screenshots-v4/jobtread.update_task.png" target="_blank"><img src="screenshots-v4/jobtread.update_task.png" loading="lazy" alt=""></a></td>
+</tr>
+<tr>
+  <td class="meta">
+    <div class="id">jobtread.list_task_templates</div>
+    <div class="tag">Task templates, Daily Logs &amp; Time · R</div>
+    <div class="status ok">OK</div>
+  </td>
+  <td class="prompt">Show me all reusable task and to-do templates available for the organization, including the template name and any default task details.<div class="tools">pave_schema_expand, pave_query</div></td>
+  <td class="cmp"><div class="grp"><div class="lbl">after</div><div class="m "><span>tool calls</span><b>12</b></div><div class="m bad"><span>failed</span><b>3</b></div><div class="m "><span>turns</span><b>10</b></div><div class="m "><span>time</span><b>45.7s</b></div><div class="m good"><span>caught local</span><b>1</b></div></div><div class="grp"><div class="lbl">previous sweep (v3)</div><div class="m "><span>tool calls</span><b>19</b></div><div class="m "><span>failed</span><b>5</b></div><div class="m "><span>turns</span><b>12</b></div><div class="m "><span>time</span><b>82.7s</b></div><div class="delta good">-37.0s (-45%)</div></div></td>
+  <td class="shot"><a href="screenshots/jobtread.list_task_templates.png" target="_blank"><img src="screenshots/jobtread.list_task_templates.png" loading="lazy" alt=""></a></td>
+  <td class="shot"><a href="screenshots-v4/jobtread.list_task_templates.png" target="_blank"><img src="screenshots-v4/jobtread.list_task_templates.png" loading="lazy" alt=""></a></td>
+</tr>
+<tr>
+  <td class="meta">
+    <div class="id">jobtread.create_task_template</div>
+    <div class="tag">Task templates, Daily Logs &amp; Time · W</div>
+    <div class="status ok">OK</div>
+  </td>
+  <td class="prompt">Create a reusable to-do template in JobTread named ‘Confirm cabinet measurements.’ Only create the template name and mark it as a to-do, without adding dates, assignees, notes, or other task details.<div class="tools">pave_schema_search, pave_schema_expand, pave_query</div></td>
+  <td class="cmp"><div class="grp"><div class="lbl">after</div><div class="m "><span>tool calls</span><b>3</b></div><div class="m bad"><span>failed</span><b>1</b></div><div class="m "><span>turns</span><b>4</b></div><div class="m "><span>time</span><b>8.8s</b></div></div><div class="grp"><div class="lbl">previous sweep (v3)</div><div class="m "><span>tool calls</span><b>7</b></div><div class="m "><span>failed</span><b>3</b></div><div class="m "><span>turns</span><b>8</b></div><div class="m "><span>time</span><b>22.4s</b></div><div class="delta good">-13.6s (-61%)</div></div></td>
+  <td class="shot"><a href="screenshots/jobtread.create_task_template.png" target="_blank"><img src="screenshots/jobtread.create_task_template.png" loading="lazy" alt=""></a></td>
+  <td class="shot"><a href="screenshots-v4/jobtread.create_task_template.png" target="_blank"><img src="screenshots-v4/jobtread.create_task_template.png" loading="lazy" alt=""></a></td>
+</tr>
+<tr>
+  <td class="meta">
+    <div class="id">jobtread.list_daily_logs</div>
+    <div class="tag">Task templates, Daily Logs &amp; Time · R</div>
+    <div class="status ok">OK</div>
+  </td>
+  <td class="prompt">Show me the daily field logs for 1 Main St. from yesterday, including what work was completed, any issues noted, and crew updates.<div class="tools">pave_list_jobs, pave_schema_expand, pave_query</div></td>
+  <td class="cmp"><div class="grp"><div class="lbl">after</div><div class="m "><span>tool calls</span><b>6</b></div><div class="m bad"><span>failed</span><b>2</b></div><div class="m "><span>turns</span><b>6</b></div><div class="m "><span>time</span><b>21.4s</b></div><div class="m good"><span>caught local</span><b>2</b></div></div><div class="grp"><div class="lbl">previous sweep (v3)</div><div class="m "><span>tool calls</span><b>6</b></div><div class="m "><span>failed</span><b>1</b></div><div class="m "><span>turns</span><b>6</b></div><div class="m "><span>time</span><b>17.3s</b></div><div class="delta bad">+4.1s (24%)</div></div></td>
+  <td class="shot"><a href="screenshots/jobtread.list_daily_logs.png" target="_blank"><img src="screenshots/jobtread.list_daily_logs.png" loading="lazy" alt=""></a></td>
+  <td class="shot"><a href="screenshots-v4/jobtread.list_daily_logs.png" target="_blank"><img src="screenshots-v4/jobtread.list_daily_logs.png" loading="lazy" alt=""></a></td>
+</tr>
+<tr>
+  <td class="meta">
+    <div class="id">jobtread.create_daily_log</div>
+    <div class="tag">Task templates, Daily Logs &amp; Time · W</div>
+    <div class="status ok">OK</div>
+  </td>
+  <td class="prompt">Add a daily field log to 1 Main St. for today stating: ‘Electrical rough-in completed. Crew cleaned the work area before leaving the site.<div class="tools">pave_query, pave_schema_expand</div></td>
+  <td class="cmp"><div class="grp"><div class="lbl">after</div><div class="m "><span>tool calls</span><b>3</b></div><div class="m good"><span>failed</span><b>0</b></div><div class="m "><span>turns</span><b>3</b></div><div class="m "><span>time</span><b>8.3s</b></div></div><div class="grp"><div class="lbl">previous sweep (v3)</div><div class="m "><span>tool calls</span><b>12</b></div><div class="m "><span>failed</span><b>2</b></div><div class="m "><span>turns</span><b>12</b></div><div class="m "><span>time</span><b>78.7s</b></div><div class="delta good">-70.4s (-89%)</div></div></td>
+  <td class="shot"><a href="screenshots/jobtread.create_daily_log.png" target="_blank"><img src="screenshots/jobtread.create_daily_log.png" loading="lazy" alt=""></a></td>
+  <td class="shot"><a href="screenshots-v4/jobtread.create_daily_log.png" target="_blank"><img src="screenshots-v4/jobtread.create_daily_log.png" loading="lazy" alt=""></a></td>
+</tr>
+<tr>
+  <td class="meta">
+    <div class="id">jobtread.list_time_entries</div>
+    <div class="tag">Task templates, Daily Logs &amp; Time · R</div>
+    <div class="status ok">OK</div>
+  </td>
+  <td class="prompt">List all time entries logged for 1 Main St. this week, including the date, person, hours worked, and any notes for each entry.<div class="tools">pave_schema_expand, pave_list_jobs, pave_query</div></td>
+  <td class="cmp"><div class="grp"><div class="lbl">after</div><div class="m "><span>tool calls</span><b>4</b></div><div class="m good"><span>failed</span><b>0</b></div><div class="m "><span>turns</span><b>5</b></div><div class="m "><span>time</span><b>26.8s</b></div></div><div class="grp"><div class="lbl">previous sweep (v3)</div><div class="m "><span>tool calls</span><b>5</b></div><div class="m "><span>failed</span><b>0</b></div><div class="m "><span>turns</span><b>5</b></div><div class="m "><span>time</span><b>25.7s</b></div><div class="delta bad">+1.1s (4%)</div></div></td>
+  <td class="shot"><a href="screenshots/jobtread.list_time_entries.png" target="_blank"><img src="screenshots/jobtread.list_time_entries.png" loading="lazy" alt=""></a></td>
+  <td class="shot"><a href="screenshots-v4/jobtread.list_time_entries.png" target="_blank"><img src="screenshots-v4/jobtread.list_time_entries.png" loading="lazy" alt=""></a></td>
+</tr>
+<tr>
+  <td class="meta">
+    <div class="id">jobtread.create_time_entry</div>
+    <div class="tag">Task templates, Daily Logs &amp; Time · W</div>
+    <div class="status ok">OK</div>
+  </td>
+  <td class="prompt">Log 7.5 hours for me on the 1 Main St today under Carpentry.<div class="tools">pave_whoami, pave_list_jobs, pave_schema_expand</div></td>
+  <td class="cmp"><div class="grp"><div class="lbl">after</div><div class="m "><span>tool calls</span><b>3</b></div><div class="m good"><span>failed</span><b>0</b></div><div class="m "><span>turns</span><b>2</b></div><div class="m "><span>time</span><b>10.8s</b></div></div><div class="grp"><div class="lbl">previous sweep (v3)</div><div class="m "><span>tool calls</span><b>6</b></div><div class="m "><span>failed</span><b>0</b></div><div class="m "><span>turns</span><b>4</b></div><div class="m "><span>time</span><b>22.5s</b></div><div class="delta good">-11.7s (-52%)</div></div></td>
+  <td class="shot"><a href="screenshots/jobtread.create_time_entry.png" target="_blank"><img src="screenshots/jobtread.create_time_entry.png" loading="lazy" alt=""></a></td>
+  <td class="shot"><a href="screenshots-v4/jobtread.create_time_entry.png" target="_blank"><img src="screenshots-v4/jobtread.create_time_entry.png" loading="lazy" alt=""></a></td>
+</tr>
+<tr>
+  <td class="meta">
+    <div class="id">jobtread.list_budget_items</div>
+    <div class="tag">Budget · R</div>
+    <div class="status ok">OK</div>
+  </td>
+  <td class="prompt">Show me the complete budget for the 1 Main St job, grouped by cost group with cost and price totals.<div class="tools">pave_list_jobs, pave_schema_expand, pave_query, pave_tutorials</div></td>
+  <td class="cmp"><div class="grp"><div class="lbl">after</div><div class="m "><span>tool calls</span><b>15</b></div><div class="m bad"><span>failed</span><b>5</b></div><div class="m "><span>turns</span><b>11</b></div><div class="m "><span>time</span><b>63.4s</b></div><div class="m good"><span>caught local</span><b>2</b></div></div><div class="grp"><div class="lbl">previous sweep (v3)</div><div class="m "><span>tool calls</span><b>19</b></div><div class="m "><span>failed</span><b>4</b></div><div class="m "><span>turns</span><b>14</b></div><div class="m "><span>time</span><b>107.6s</b></div><div class="delta good">-44.2s (-41%)</div></div></td>
+  <td class="shot"><a href="screenshots/jobtread.list_budget_items.png" target="_blank"><img src="screenshots/jobtread.list_budget_items.png" loading="lazy" alt=""></a></td>
+  <td class="shot"><a href="screenshots-v4/jobtread.list_budget_items.png" target="_blank"><img src="screenshots-v4/jobtread.list_budget_items.png" loading="lazy" alt=""></a></td>
+</tr>
+<tr>
+  <td class="meta">
+    <div class="id">jobtread.create_budget_items</div>
+    <div class="tag">Budget · W</div>
+    <div class="status ok">OK</div>
+  </td>
+  <td class="prompt">Add a $12,500 framing labor line and a $7,800 framing materials line to the 3 Broadway Ave budget.<div class="tools">pave_list_jobs, pave_schema_search, pave_schema_expand, pave_query</div></td>
+  <td class="cmp"><div class="grp"><div class="lbl">after</div><div class="m "><span>tool calls</span><b>7</b></div><div class="m good"><span>failed</span><b>0</b></div><div class="m "><span>turns</span><b>5</b></div><div class="m "><span>time</span><b>28.9s</b></div></div><div class="grp"><div class="lbl">previous sweep (v3)</div><div class="m "><span>tool calls</span><b>20</b></div><div class="m "><span>failed</span><b>7</b></div><div class="m "><span>turns</span><b>15</b></div><div class="m "><span>time</span><b>80.4s</b></div><div class="delta good">-51.5s (-64%)</div></div></td>
+  <td class="shot"><a href="screenshots/jobtread.create_budget_items.png" target="_blank"><img src="screenshots/jobtread.create_budget_items.png" loading="lazy" alt=""></a></td>
+  <td class="shot"><a href="screenshots-v4/jobtread.create_budget_items.png" target="_blank"><img src="screenshots-v4/jobtread.create_budget_items.png" loading="lazy" alt=""></a></td>
+</tr>
+<tr>
+  <td class="meta">
+    <div class="id">jobtread.update_budget_item</div>
+    <div class="tag">Budget · W</div>
+    <div class="status ok">OK</div>
+  </td>
+  <td class="prompt">For 2 Central Ave, change the bathroom tile line item to an Allowance of $3,500 instead of a fixed specification.<div class="tools">pave_query, pave_list_jobs, pave_schema_expand</div></td>
+  <td class="cmp"><div class="grp"><div class="lbl">after</div><div class="m "><span>tool calls</span><b>15</b></div><div class="m bad"><span>failed</span><b>2</b></div><div class="m "><span>turns</span><b>16</b></div><div class="m "><span>time</span><b>102.5s</b></div><div class="m good"><span>caught local</span><b>1</b></div></div><div class="grp"><div class="lbl">previous sweep (v3)</div><div class="m "><span>tool calls</span><b>9</b></div><div class="m "><span>failed</span><b>0</b></div><div class="m "><span>turns</span><b>6</b></div><div class="m "><span>time</span><b>51.8s</b></div><div class="delta bad">+50.7s (98%)</div></div></td>
+  <td class="shot"><a href="screenshots/jobtread.update_budget_item.png" target="_blank"><img src="screenshots/jobtread.update_budget_item.png" loading="lazy" alt=""></a></td>
+  <td class="shot"><a href="screenshots-v4/jobtread.update_budget_item.png" target="_blank"><img src="screenshots-v4/jobtread.update_budget_item.png" loading="lazy" alt=""></a></td>
+</tr>
+<tr>
+  <td class="meta">
+    <div class="id">jobtread.list_cost_groups</div>
+    <div class="tag">Budget · R</div>
+    <div class="status ok">OK</div>
+  </td>
+  <td class="prompt">What cost groups are set up on 2 Central Ave, including anything nested under them?<div class="tools">pave_list_jobs, pave_query</div></td>
+  <td class="cmp"><div class="grp"><div class="lbl">after</div><div class="m "><span>tool calls</span><b>6</b></div><div class="m bad"><span>failed</span><b>2</b></div><div class="m "><span>turns</span><b>7</b></div><div class="m "><span>time</span><b>43.1s</b></div></div><div class="grp"><div class="lbl">previous sweep (v3)</div><div class="m "><span>tool calls</span><b>13</b></div><div class="m "><span>failed</span><b>1</b></div><div class="m "><span>turns</span><b>12</b></div><div class="m "><span>time</span><b>117.1s</b></div><div class="delta good">-74.0s (-63%)</div></div></td>
+  <td class="shot"><a href="screenshots/jobtread.list_cost_groups.png" target="_blank"><img src="screenshots/jobtread.list_cost_groups.png" loading="lazy" alt=""></a></td>
+  <td class="shot"><a href="screenshots-v4/jobtread.list_cost_groups.png" target="_blank"><img src="screenshots-v4/jobtread.list_cost_groups.png" loading="lazy" alt=""></a></td>
+</tr>
+<tr>
+  <td class="meta">
+    <div class="id">jobtread.create_cost_group</div>
+    <div class="tag">Budget · W</div>
+    <div class="status ok">OK</div>
+  </td>
+  <td class="prompt">Create a new Landscaping cost group for 1 Main St, with subgroups for irrigation, planting, and hardscape.<div class="tools">pave_schema_expand, pave_query, pave_list_jobs</div></td>
+  <td class="cmp"><div class="grp"><div class="lbl">after</div><div class="m "><span>tool calls</span><b>3</b></div><div class="m good"><span>failed</span><b>0</b></div><div class="m "><span>turns</span><b>3</b></div><div class="m "><span>time</span><b>9.6s</b></div></div><div class="grp"><div class="lbl">previous sweep (v3)</div><div class="m "><span>tool calls</span><b>12</b></div><div class="m "><span>failed</span><b>1</b></div><div class="m "><span>turns</span><b>9</b></div><div class="m "><span>time</span><b>30.6s</b></div><div class="delta good">-21.0s (-69%)</div></div></td>
+  <td class="shot"><a href="screenshots/jobtread.create_cost_group.png" target="_blank"><img src="screenshots/jobtread.create_cost_group.png" loading="lazy" alt=""></a></td>
+  <td class="shot"><a href="screenshots-v4/jobtread.create_cost_group.png" target="_blank"><img src="screenshots-v4/jobtread.create_cost_group.png" loading="lazy" alt=""></a></td>
+</tr>
+<tr>
+  <td class="meta">
+    <div class="id">jobtread.update_cost_group</div>
+    <div class="tag">Budget · W</div>
+    <div class="status ok">OK</div>
+  </td>
+  <td class="prompt">Rename the Landscaping cost group on 1 Main St to Sitework &amp; Landscaping and update its description to include irrigation, planting, and hardscape.<div class="tools">pave_list_jobs, pave_query</div></td>
+  <td class="cmp"><div class="grp"><div class="lbl">after</div><div class="m "><span>tool calls</span><b>3</b></div><div class="m good"><span>failed</span><b>0</b></div><div class="m "><span>turns</span><b>3</b></div><div class="m "><span>time</span><b>10.3s</b></div></div><div class="grp"><div class="lbl">previous sweep (v3)</div><div class="m "><span>tool calls</span><b>10</b></div><div class="m "><span>failed</span><b>0</b></div><div class="m "><span>turns</span><b>7</b></div><div class="m "><span>time</span><b>74s</b></div><div class="delta good">-63.7s (-86%)</div></div></td>
+  <td class="shot"><a href="screenshots/jobtread.update_cost_group.png" target="_blank"><img src="screenshots/jobtread.update_cost_group.png" loading="lazy" alt=""></a></td>
+  <td class="shot"><a href="screenshots-v4/jobtread.update_cost_group.png" target="_blank"><img src="screenshots-v4/jobtread.update_cost_group.png" loading="lazy" alt=""></a></td>
+</tr>
+<tr>
+  <td class="meta">
+    <div class="id">jobtread.list_cost_codes</div>
+    <div class="tag">Budget · R</div>
+    <div class="status ok">OK</div>
+  </td>
+  <td class="prompt">Show me all budget cost codes available in our JobTread account.<div class="tools">pave_schema_expand, pave_query</div></td>
+  <td class="cmp"><div class="grp"><div class="lbl">after</div><div class="m "><span>tool calls</span><b>2</b></div><div class="m good"><span>failed</span><b>0</b></div><div class="m "><span>turns</span><b>3</b></div><div class="m "><span>time</span><b>14.5s</b></div></div><div class="grp"><div class="lbl">previous sweep (v3)</div><div class="m "><span>tool calls</span><b>5</b></div><div class="m "><span>failed</span><b>0</b></div><div class="m "><span>turns</span><b>5</b></div><div class="m "><span>time</span><b>17.5s</b></div><div class="delta good">-3.0s (-17%)</div></div></td>
+  <td class="shot"><a href="screenshots/jobtread.list_cost_codes.png" target="_blank"><img src="screenshots/jobtread.list_cost_codes.png" loading="lazy" alt=""></a></td>
+  <td class="shot"><a href="screenshots-v4/jobtread.list_cost_codes.png" target="_blank"><img src="screenshots-v4/jobtread.list_cost_codes.png" loading="lazy" alt=""></a></td>
+</tr>
+<tr>
+  <td class="meta">
+    <div class="id">jobtread.list_cost_types</div>
+    <div class="tag">Budget · R</div>
+    <div class="status ok">OK</div>
+  </td>
+  <td class="prompt">List the organization’s budget cost types, including their names and descriptions.<div class="tools">pave_schema_expand, pave_query</div></td>
+  <td class="cmp"><div class="grp"><div class="lbl">after</div><div class="m "><span>tool calls</span><b>2</b></div><div class="m good"><span>failed</span><b>0</b></div><div class="m "><span>turns</span><b>3</b></div><div class="m "><span>time</span><b>8.6s</b></div></div><div class="grp"><div class="lbl">previous sweep (v3)</div><div class="m "><span>tool calls</span><b>4</b></div><div class="m "><span>failed</span><b>0</b></div><div class="m "><span>turns</span><b>4</b></div><div class="m "><span>time</span><b>16.3s</b></div><div class="delta good">-7.7s (-47%)</div></div></td>
+  <td class="shot"><a href="screenshots/jobtread.list_cost_types.png" target="_blank"><img src="screenshots/jobtread.list_cost_types.png" loading="lazy" alt=""></a></td>
+  <td class="shot"><a href="screenshots-v4/jobtread.list_cost_types.png" target="_blank"><img src="screenshots-v4/jobtread.list_cost_types.png" loading="lazy" alt=""></a></td>
+</tr>
+<tr>
+  <td class="meta">
+    <div class="id">jobtread.create_change_order</div>
+    <div class="tag">Change Orders &amp; Proposals · W</div>
+    <div class="status ok">OK</div>
+  </td>
+  <td class="prompt">Create a $2,400 change order on the 1 Main St job for the upgraded kitchen faucet and installation.<div class="tools">pave_list_jobs, pave_schema_search, pave_schema_expand, pave_query, pave_tutorials</div></td>
+  <td class="cmp"><div class="grp"><div class="lbl">after</div><div class="m "><span>tool calls</span><b>33</b></div><div class="m bad"><span>failed</span><b>9</b></div><div class="m "><span>turns</span><b>29</b></div><div class="m "><span>time</span><b>117.8s</b></div><div class="m good"><span>caught local</span><b>1</b></div></div><div class="grp"><div class="lbl">previous sweep (v3)</div><div class="m "><span>tool calls</span><b>45</b></div><div class="m "><span>failed</span><b>14</b></div><div class="m "><span>turns</span><b>39</b></div><div class="m "><span>time</span><b>276.2s</b></div><div class="delta good">-158.4s (-57%)</div></div></td>
+  <td class="shot"><a href="screenshots/jobtread.create_change_order.png" target="_blank"><img src="screenshots/jobtread.create_change_order.png" loading="lazy" alt=""></a></td>
+  <td class="shot"><a href="screenshots-v4/jobtread.create_change_order.png" target="_blank"><img src="screenshots-v4/jobtread.create_change_order.png" loading="lazy" alt=""></a></td>
+</tr>
+<tr>
+  <td class="meta">
+    <div class="id">jobtread.update_change_order</div>
+    <div class="tag">Change Orders &amp; Proposals · W</div>
+    <div class="status ok">OK</div>
+  </td>
+  <td class="prompt">Rename the pending Change Order on 3 Broadway Ave to Electrical Service Upgrade and update its internal description to mention the 200-amp panel.<div class="tools">pave_query, pave_schema_expand, pave_schema_search</div></td>
+  <td class="cmp"><div class="grp"><div class="lbl">after</div><div class="m "><span>tool calls</span><b>19</b></div><div class="m bad"><span>failed</span><b>4</b></div><div class="m "><span>turns</span><b>15</b></div><div class="m "><span>time</span><b>67.5s</b></div><div class="m good"><span>caught local</span><b>1</b></div></div><div class="grp"><div class="lbl">previous sweep (v3)</div><div class="m "><span>tool calls</span><b>23</b></div><div class="m "><span>failed</span><b>2</b></div><div class="m "><span>turns</span><b>19</b></div><div class="m "><span>time</span><b>83s</b></div><div class="delta good">-15.5s (-19%)</div></div></td>
+  <td class="shot"><a href="screenshots/jobtread.update_change_order.png" target="_blank"><img src="screenshots/jobtread.update_change_order.png" loading="lazy" alt=""></a></td>
+  <td class="shot"><a href="screenshots-v4/jobtread.update_change_order.png" target="_blank"><img src="screenshots-v4/jobtread.update_change_order.png" loading="lazy" alt=""></a></td>
+</tr>
+<tr>
+  <td class="meta">
+    <div class="id">jobtread.create_proposal</div>
+    <div class="tag">Change Orders &amp; Proposals · W</div>
+    <div class="status ok">OK</div>
+  </td>
+  <td class="prompt">Create a draft proposal for 1 Main St with $18,500 for kitchen cabinets, $6,200 for countertops, and $1,400 for cabinet hardware.<div class="tools">pave_list_jobs</div></td>
+  <td class="cmp"><div class="grp"><div class="lbl">after</div><div class="m "><span>tool calls</span><b>1</b></div><div class="m good"><span>failed</span><b>0</b></div><div class="m "><span>turns</span><b>2</b></div><div class="m "><span>time</span><b>6.4s</b></div></div><div class="grp"><div class="lbl">previous sweep (v3)</div><div class="m "><span>tool calls</span><b>5</b></div><div class="m "><span>failed</span><b>0</b></div><div class="m "><span>turns</span><b>3</b></div><div class="m "><span>time</span><b>10.5s</b></div><div class="delta good">-4.1s (-39%)</div></div></td>
+  <td class="shot"><a href="screenshots/jobtread.create_proposal.png" target="_blank"><img src="screenshots/jobtread.create_proposal.png" loading="lazy" alt=""></a></td>
+  <td class="shot"><a href="screenshots-v4/jobtread.create_proposal.png" target="_blank"><img src="screenshots-v4/jobtread.create_proposal.png" loading="lazy" alt=""></a></td>
+</tr>
+<tr>
+  <td class="meta">
+    <div class="id">jobtread.update_proposal</div>
+    <div class="tag">Change Orders &amp; Proposals · W</div>
+    <div class="status ok">OK</div>
+  </td>
+  <td class="prompt">Update Proposal #2 on 2 Central Ave with the description: Interior renovation including drywall repairs, painting, and finish carpentry.<div class="tools">pave_list_jobs, pave_query</div></td>
+  <td class="cmp"><div class="grp"><div class="lbl">after</div><div class="m "><span>tool calls</span><b>7</b></div><div class="m bad"><span>failed</span><b>1</b></div><div class="m "><span>turns</span><b>8</b></div><div class="m "><span>time</span><b>29.5s</b></div></div><div class="grp"><div class="lbl">previous sweep (v3)</div><div class="m "><span>tool calls</span><b>13</b></div><div class="m "><span>failed</span><b>1</b></div><div class="m "><span>turns</span><b>12</b></div><div class="m "><span>time</span><b>64.7s</b></div><div class="delta good">-35.2s (-54%)</div></div></td>
+  <td class="shot"><a href="screenshots/jobtread.update_proposal.png" target="_blank"><img src="screenshots/jobtread.update_proposal.png" loading="lazy" alt=""></a></td>
+  <td class="shot"><a href="screenshots-v4/jobtread.update_proposal.png" target="_blank"><img src="screenshots-v4/jobtread.update_proposal.png" loading="lazy" alt=""></a></td>
+</tr>
+<tr>
+  <td class="meta">
+    <div class="id">jobtread.list_documents</div>
+    <div class="tag">Invoices, Vendor Orders &amp; Bills · R</div>
+    <div class="status ok">OK</div>
+  </td>
+  <td class="prompt">Are there any draft or pending proposals, change orders, invoices, purchase orders, or bills on the 1 Main St. job?<div class="tools">pave_list_jobs, pave_schema_expand, pave_query</div></td>
+  <td class="cmp"><div class="grp"><div class="lbl">after</div><div class="m "><span>tool calls</span><b>6</b></div><div class="m bad"><span>failed</span><b>1</b></div><div class="m "><span>turns</span><b>5</b></div><div class="m "><span>time</span><b>25.6s</b></div></div><div class="grp"><div class="lbl">previous sweep (v3)</div><div class="m "><span>tool calls</span><b>21</b></div><div class="m "><span>failed</span><b>3</b></div><div class="m "><span>turns</span><b>13</b></div><div class="m "><span>time</span><b>111.3s</b></div><div class="delta good">-85.7s (-77%)</div></div></td>
+  <td class="shot"><a href="screenshots/jobtread.list_documents.png" target="_blank"><img src="screenshots/jobtread.list_documents.png" loading="lazy" alt=""></a></td>
+  <td class="shot"><a href="screenshots-v4/jobtread.list_documents.png" target="_blank"><img src="screenshots-v4/jobtread.list_documents.png" loading="lazy" alt=""></a></td>
+</tr>
+<tr>
+  <td class="meta">
+    <div class="id">jobtread.get_document</div>
+    <div class="tag">Invoices, Vendor Orders &amp; Bills · R</div>
+    <div class="status ok">OK</div>
+  </td>
+  <td class="prompt">Open the Kitchen Remodel Proposal on the 1 Main St job and show me every line item, quantity, cost, and price. What cost codes are on the countertop lines in this proposal?<div class="tools">pave_list_jobs, pave_query, pave_schema_expand</div></td>
+  <td class="cmp"><div class="grp"><div class="lbl">after</div><div class="m "><span>tool calls</span><b>9</b></div><div class="m good"><span>failed</span><b>0</b></div><div class="m "><span>turns</span><b>9</b></div><div class="m "><span>time</span><b>31.5s</b></div></div><div class="grp"><div class="lbl">previous sweep (v3)</div><div class="m "><span>tool calls</span><b>19</b></div><div class="m "><span>failed</span><b>4</b></div><div class="m "><span>turns</span><b>15</b></div><div class="m "><span>time</span><b>98.5s</b></div><div class="delta good">-67.0s (-68%)</div></div></td>
+  <td class="shot"><a href="screenshots/jobtread.get_document.png" target="_blank"><img src="screenshots/jobtread.get_document.png" loading="lazy" alt=""></a></td>
+  <td class="shot"><a href="screenshots-v4/jobtread.get_document.png" target="_blank"><img src="screenshots-v4/jobtread.get_document.png" loading="lazy" alt=""></a></td>
+</tr>
+<tr>
+  <td class="meta">
+    <div class="id">jobtread.create_customer_invoice</div>
+    <div class="tag">Invoices, Vendor Orders &amp; Bills · W</div>
+    <div class="status ok">OK</div>
+  </td>
+  <td class="prompt">Create a draft invoice for 1 Main St for the completed framing work, totaling $14,500.<div class="tools">pave_query, pave_schema_expand, pave_list_jobs</div></td>
+  <td class="cmp"><div class="grp"><div class="lbl">after</div><div class="m "><span>tool calls</span><b>13</b></div><div class="m bad"><span>failed</span><b>4</b></div><div class="m "><span>turns</span><b>9</b></div><div class="m "><span>time</span><b>32.7s</b></div><div class="m good"><span>caught local</span><b>4</b></div></div><div class="grp"><div class="lbl">previous sweep (v3)</div><div class="m "><span>tool calls</span><b>5</b></div><div class="m "><span>failed</span><b>0</b></div><div class="m "><span>turns</span><b>4</b></div><div class="m "><span>time</span><b>12s</b></div><div class="delta bad">+20.7s (173%)</div></div></td>
+  <td class="shot"><a href="screenshots/jobtread.create_customer_invoice.png" target="_blank"><img src="screenshots/jobtread.create_customer_invoice.png" loading="lazy" alt=""></a></td>
+  <td class="shot"><a href="screenshots-v4/jobtread.create_customer_invoice.png" target="_blank"><img src="screenshots-v4/jobtread.create_customer_invoice.png" loading="lazy" alt=""></a></td>
+</tr>
+<tr>
+  <td class="meta">
+    <div class="id">jobtread.update_customer_invoice</div>
+    <div class="tag">Invoices, Vendor Orders &amp; Bills · W</div>
+    <div class="status ok">OK</div>
+  </td>
+  <td class="prompt">Change the memo on Invoice #3 for 2 Central Ave to: Billing for completed cabinet installation and approved hardware upgrades.<div class="tools">pave_query, pave_schema_expand</div></td>
+  <td class="cmp"><div class="grp"><div class="lbl">after</div><div class="m "><span>tool calls</span><b>14</b></div><div class="m bad"><span>failed</span><b>2</b></div><div class="m "><span>turns</span><b>15</b></div><div class="m "><span>time</span><b>63.4s</b></div><div class="m good"><span>caught local</span><b>1</b></div></div><div class="grp"><div class="lbl">previous sweep (v3)</div><div class="m "><span>tool calls</span><b>11</b></div><div class="m "><span>failed</span><b>2</b></div><div class="m "><span>turns</span><b>11</b></div><div class="m "><span>time</span><b>76.4s</b></div><div class="delta good">-13.0s (-17%)</div></div></td>
+  <td class="shot"><a href="screenshots/jobtread.update_customer_invoice.png" target="_blank"><img src="screenshots/jobtread.update_customer_invoice.png" loading="lazy" alt=""></a></td>
+  <td class="shot"><a href="screenshots-v4/jobtread.update_customer_invoice.png" target="_blank"><img src="screenshots-v4/jobtread.update_customer_invoice.png" loading="lazy" alt=""></a></td>
+</tr>
+<tr>
+  <td class="meta">
+    <div class="id">jobtread.create_vendor_order</div>
+    <div class="tag">Invoices, Vendor Orders &amp; Bills · W</div>
+    <div class="status ok">OK</div>
+  </td>
+  <td class="prompt">Create a draft purchase order for 1 Main St to ABC Lumber for framing materials totaling $18,750.<div class="tools">pave_list_jobs, pave_schema_search, pave_schema_expand, pave_query</div></td>
+  <td class="cmp"><div class="grp"><div class="lbl">after</div><div class="m "><span>tool calls</span><b>6</b></div><div class="m good"><span>failed</span><b>0</b></div><div class="m "><span>turns</span><b>4</b></div><div class="m "><span>time</span><b>17.3s</b></div></div><div class="grp"><div class="lbl">previous sweep (v3)</div><div class="m "><span>tool calls</span><b>10</b></div><div class="m "><span>failed</span><b>0</b></div><div class="m "><span>turns</span><b>5</b></div><div class="m "><span>time</span><b>25.1s</b></div><div class="delta good">-7.8s (-31%)</div></div></td>
+  <td class="shot"><a href="screenshots/jobtread.create_vendor_order.png" target="_blank"><img src="screenshots/jobtread.create_vendor_order.png" loading="lazy" alt=""></a></td>
+  <td class="shot"><a href="screenshots-v4/jobtread.create_vendor_order.png" target="_blank"><img src="screenshots-v4/jobtread.create_vendor_order.png" loading="lazy" alt=""></a></td>
+</tr>
+<tr>
+  <td class="meta">
+    <div class="id">jobtread.update_vendor_order</div>
+    <div class="tag">Invoices, Vendor Orders &amp; Bills · W</div>
+    <div class="status ok">OK</div>
+  </td>
+  <td class="prompt">Rename the lumber purchase order on 1 Main St to Framing Materials PO and change the required delivery date to September 12.<div class="tools">pave_schema_search, pave_query, pave_schema_expand</div></td>
+  <td class="cmp"><div class="grp"><div class="lbl">after</div><div class="m "><span>tool calls</span><b>26</b></div><div class="m bad"><span>failed</span><b>4</b></div><div class="m "><span>turns</span><b>19</b></div><div class="m "><span>time</span><b>74.7s</b></div></div><div class="grp"><div class="lbl">previous sweep (v3)</div><div class="m "><span>tool calls</span><b>17</b></div><div class="m "><span>failed</span><b>4</b></div><div class="m "><span>turns</span><b>14</b></div><div class="m "><span>time</span><b>138.5s</b></div><div class="delta good">-63.8s (-46%)</div></div></td>
+  <td class="shot"><a href="screenshots/jobtread.update_vendor_order.png" target="_blank"><img src="screenshots/jobtread.update_vendor_order.png" loading="lazy" alt=""></a></td>
+  <td class="shot"><a href="screenshots-v4/jobtread.update_vendor_order.png" target="_blank"><img src="screenshots-v4/jobtread.update_vendor_order.png" loading="lazy" alt=""></a></td>
+</tr>
+<tr>
+  <td class="meta">
+    <div class="id">jobtread.create_vendor_bill</div>
+    <div class="tag">Invoices, Vendor Orders &amp; Bills · W</div>
+    <div class="status ok">OK</div>
+  </td>
+  <td class="prompt">Draft a bill on 2 Central Ave from Rivera Painting for the $9,800 interior painting work.<div class="tools">pave_query, pave_schema_expand, pave_schema_search, pave_tutorials</div></td>
+  <td class="cmp"><div class="grp"><div class="lbl">after</div><div class="m "><span>tool calls</span><b>27</b></div><div class="m bad"><span>failed</span><b>9</b></div><div class="m "><span>turns</span><b>25</b></div><div class="m "><span>time</span><b>153.9s</b></div></div><div class="grp"><div class="lbl">previous sweep (v3)</div><div class="m "><span>tool calls</span><b>38</b></div><div class="m "><span>failed</span><b>11</b></div><div class="m "><span>turns</span><b>34</b></div><div class="m "><span>time</span><b>217.6s</b></div><div class="delta good">-63.7s (-29%)</div></div></td>
+  <td class="shot"><a href="screenshots/jobtread.create_vendor_bill.png" target="_blank"><img src="screenshots/jobtread.create_vendor_bill.png" loading="lazy" alt=""></a></td>
+  <td class="shot"><a href="screenshots-v4/jobtread.create_vendor_bill.png" target="_blank"><img src="screenshots-v4/jobtread.create_vendor_bill.png" loading="lazy" alt=""></a></td>
+</tr>
+<tr>
+  <td class="meta">
+    <div class="id">jobtread.update_vendor_bill</div>
+    <div class="tag">Invoices, Vendor Orders &amp; Bills · W</div>
+    <div class="status ok">OK</div>
+  </td>
+  <td class="prompt">Rename the Metro Deck Supply bill on 3 Broadway Ave to Composite Decking Materials and update the bill date to August 5.<div class="tools">pave_schema_expand, pave_query, pave_schema_search</div></td>
+  <td class="cmp"><div class="grp"><div class="lbl">after</div><div class="m "><span>tool calls</span><b>17</b></div><div class="m bad"><span>failed</span><b>3</b></div><div class="m "><span>turns</span><b>17</b></div><div class="m "><span>time</span><b>123.5s</b></div></div><div class="grp"><div class="lbl">previous sweep (v3)</div><div class="m "><span>tool calls</span><b>21</b></div><div class="m "><span>failed</span><b>4</b></div><div class="m "><span>turns</span><b>19</b></div><div class="m "><span>time</span><b>97.8s</b></div><div class="delta bad">+25.7s (26%)</div></div></td>
+  <td class="shot"><a href="screenshots/jobtread.update_vendor_bill.png" target="_blank"><img src="screenshots/jobtread.update_vendor_bill.png" loading="lazy" alt=""></a></td>
+  <td class="shot"><a href="screenshots-v4/jobtread.update_vendor_bill.png" target="_blank"><img src="screenshots-v4/jobtread.update_vendor_bill.png" loading="lazy" alt=""></a></td>
+</tr>
+<tr>
+  <td class="meta">
+    <div class="id">jobtread.list_plans</div>
+    <div class="tag">Plans, Files, Messages &amp; Selections · R</div>
+    <div class="status ok">OK</div>
+  </td>
+  <td class="prompt">Show me all plan documents attached to 1 Main St.<div class="tools">pave_query, pave_schema_search, pave_list_jobs, pave_schema_expand</div></td>
+  <td class="cmp"><div class="grp"><div class="lbl">after</div><div class="m "><span>tool calls</span><b>8</b></div><div class="m bad"><span>failed</span><b>1</b></div><div class="m "><span>turns</span><b>7</b></div><div class="m "><span>time</span><b>26.4s</b></div></div><div class="grp"><div class="lbl">previous sweep (v3)</div><div class="m "><span>tool calls</span><b>10</b></div><div class="m "><span>failed</span><b>0</b></div><div class="m "><span>turns</span><b>9</b></div><div class="m "><span>time</span><b>47.1s</b></div><div class="delta good">-20.7s (-44%)</div></div></td>
+  <td class="shot"><a href="screenshots/jobtread.list_plans.png" target="_blank"><img src="screenshots/jobtread.list_plans.png" loading="lazy" alt=""></a></td>
+  <td class="shot"><a href="screenshots-v4/jobtread.list_plans.png" target="_blank"><img src="screenshots-v4/jobtread.list_plans.png" loading="lazy" alt=""></a></td>
+</tr>
+<tr>
+  <td class="meta">
+    <div class="id">jobtread.create_plan</div>
+    <div class="tag">Plans, Files, Messages &amp; Selections · W</div>
+    <div class="status ok">OK</div>
+  </td>
+  <td class="prompt">Attach the uploaded architectural PDF to 1 Main St as a plan, using page 2 at a scale of 1/4 inch equals 1 foot.<div class="tools">pave_schema_search, pave_list_jobs, pave_schema_expand, pave_query</div></td>
+  <td class="cmp"><div class="grp"><div class="lbl">after</div><div class="m "><span>tool calls</span><b>11</b></div><div class="m good"><span>failed</span><b>0</b></div><div class="m "><span>turns</span><b>9</b></div><div class="m "><span>time</span><b>47s</b></div></div><div class="grp"><div class="lbl">previous sweep (v3)</div><div class="m "><span>tool calls</span><b>10</b></div><div class="m "><span>failed</span><b>0</b></div><div class="m "><span>turns</span><b>8</b></div><div class="m "><span>time</span><b>43.2s</b></div><div class="delta bad">+3.8s (9%)</div></div></td>
+  <td class="shot"><a href="screenshots/jobtread.create_plan.png" target="_blank"><img src="screenshots/jobtread.create_plan.png" loading="lazy" alt=""></a></td>
+  <td class="shot"><a href="screenshots-v4/jobtread.create_plan.png" target="_blank"><img src="screenshots-v4/jobtread.create_plan.png" loading="lazy" alt=""></a></td>
+</tr>
+<tr>
+  <td class="meta">
+    <div class="id">jobtread.update_plan</div>
+    <div class="tag">Plans, Files, Messages &amp; Selections · W</div>
+    <div class="status ok">OK</div>
+  </td>
+  <td class="prompt">Rename the plan on 2 Central Ave to Issued for Construction, update the scale to 1/4 inch equals 1 foot, and mark it as the primary plan set.<div class="tools">pave_query, pave_list_jobs, pave_schema_expand, pave_schema_search, pave_tutorials</div></td>
+  <td class="cmp"><div class="grp"><div class="lbl">after</div><div class="m "><span>tool calls</span><b>14</b></div><div class="m bad"><span>failed</span><b>2</b></div><div class="m "><span>turns</span><b>13</b></div><div class="m "><span>time</span><b>66.3s</b></div><div class="m good"><span>caught local</span><b>1</b></div></div><div class="grp"><div class="lbl">previous sweep (v3)</div><div class="m "><span>tool calls</span><b>9</b></div><div class="m "><span>failed</span><b>0</b></div><div class="m "><span>turns</span><b>8</b></div><div class="m "><span>time</span><b>50.9s</b></div><div class="delta bad">+15.4s (30%)</div></div></td>
+  <td class="shot"><a href="screenshots/jobtread.update_plan.png" target="_blank"><img src="screenshots/jobtread.update_plan.png" loading="lazy" alt=""></a></td>
+  <td class="shot"><a href="screenshots-v4/jobtread.update_plan.png" target="_blank"><img src="screenshots-v4/jobtread.update_plan.png" loading="lazy" alt=""></a></td>
+</tr>
+<tr>
+  <td class="meta">
+    <div class="id">jobtread.list_files</div>
+    <div class="tag">Plans, Files, Messages &amp; Selections · R</div>
+    <div class="status ok">OK</div>
+  </td>
+  <td class="prompt">Show me all files uploaded to 1 Main St.<div class="tools">pave_list_jobs, pave_query, pave_schema_expand</div></td>
+  <td class="cmp"><div class="grp"><div class="lbl">after</div><div class="m "><span>tool calls</span><b>9</b></div><div class="m bad"><span>failed</span><b>3</b></div><div class="m "><span>turns</span><b>10</b></div><div class="m "><span>time</span><b>33.5s</b></div><div class="m good"><span>caught local</span><b>2</b></div></div><div class="grp"><div class="lbl">previous sweep (v3)</div><div class="m "><span>tool calls</span><b>16</b></div><div class="m "><span>failed</span><b>1</b></div><div class="m "><span>turns</span><b>13</b></div><div class="m "><span>time</span><b>52.2s</b></div><div class="delta good">-18.7s (-36%)</div></div></td>
+  <td class="shot"><a href="screenshots/jobtread.list_files.png" target="_blank"><img src="screenshots/jobtread.list_files.png" loading="lazy" alt=""></a></td>
+  <td class="shot"><a href="screenshots-v4/jobtread.list_files.png" target="_blank"><img src="screenshots-v4/jobtread.list_files.png" loading="lazy" alt=""></a></td>
+</tr>
+<tr>
+  <td class="meta">
+    <div class="id">jobtread.upload_job_file</div>
+    <div class="tag">Plans, Files, Messages &amp; Selections · W</div>
+    <div class="status ok">OK</div>
+  </td>
+  <td class="prompt">Upload the attached cabinet quote to 1 Main St as a job file.</td>
+  <td class="cmp"><div class="grp"><div class="lbl">after</div><div class="m "><span>tool calls</span><b>0</b></div><div class="m good"><span>failed</span><b>0</b></div><div class="m "><span>turns</span><b>1</b></div><div class="m "><span>time</span><b>4.9s</b></div></div><div class="grp"><div class="lbl">previous sweep (v3)</div><div class="m "><span>tool calls</span><b>0</b></div><div class="m "><span>failed</span><b>0</b></div><div class="m "><span>turns</span><b>1</b></div><div class="m "><span>time</span><b>5.4s</b></div><div class="delta good">-0.5s (-9%)</div></div></td>
+  <td class="shot"><a href="screenshots/jobtread.upload_job_file.png" target="_blank"><img src="screenshots/jobtread.upload_job_file.png" loading="lazy" alt=""></a></td>
+  <td class="shot"><a href="screenshots-v4/jobtread.upload_job_file.png" target="_blank"><img src="screenshots-v4/jobtread.upload_job_file.png" loading="lazy" alt=""></a></td>
+</tr>
+<tr>
+  <td class="meta">
+    <div class="id">jobtread.list_messages</div>
+    <div class="tag">Plans, Files, Messages &amp; Selections · R</div>
+    <div class="status ok">OK</div>
+  </td>
+  <td class="prompt">Show me the message and comment history for 1 Main St.<div class="tools">pave_list_jobs, pave_schema_expand, pave_query</div></td>
+  <td class="cmp"><div class="grp"><div class="lbl">after</div><div class="m "><span>tool calls</span><b>5</b></div><div class="m bad"><span>failed</span><b>1</b></div><div class="m "><span>turns</span><b>5</b></div><div class="m "><span>time</span><b>22.5s</b></div></div><div class="grp"><div class="lbl">previous sweep (v3)</div><div class="m "><span>tool calls</span><b>13</b></div><div class="m "><span>failed</span><b>3</b></div><div class="m "><span>turns</span><b>9</b></div><div class="m "><span>time</span><b>47.9s</b></div><div class="delta good">-25.4s (-53%)</div></div></td>
+  <td class="shot"><a href="screenshots/jobtread.list_messages.png" target="_blank"><img src="screenshots/jobtread.list_messages.png" loading="lazy" alt=""></a></td>
+  <td class="shot"><a href="screenshots-v4/jobtread.list_messages.png" target="_blank"><img src="screenshots-v4/jobtread.list_messages.png" loading="lazy" alt=""></a></td>
+</tr>
+<tr>
+  <td class="meta">
+    <div class="id">jobtread.create_comment</div>
+    <div class="tag">Plans, Files, Messages &amp; Selections · W</div>
+    <div class="status ok">OK</div>
+  </td>
+  <td class="prompt">Post a message on 1 Main St letting everyone know the framing inspection passed and insulation can start Monday.<div class="tools">pave_list_jobs</div></td>
+  <td class="cmp"><div class="grp"><div class="lbl">after</div><div class="m "><span>tool calls</span><b>1</b></div><div class="m good"><span>failed</span><b>0</b></div><div class="m "><span>turns</span><b>2</b></div><div class="m "><span>time</span><b>8.8s</b></div></div><div class="grp"><div class="lbl">previous sweep (v3)</div><div class="m "><span>tool calls</span><b>1</b></div><div class="m "><span>failed</span><b>0</b></div><div class="m "><span>turns</span><b>2</b></div><div class="m "><span>time</span><b>15.3s</b></div><div class="delta good">-6.5s (-42%)</div></div></td>
+  <td class="shot"><a href="screenshots/jobtread.create_comment.png" target="_blank"><img src="screenshots/jobtread.create_comment.png" loading="lazy" alt=""></a></td>
+  <td class="shot"><a href="screenshots-v4/jobtread.create_comment.png" target="_blank"><img src="screenshots-v4/jobtread.create_comment.png" loading="lazy" alt=""></a></td>
+</tr>
+<tr>
+  <td class="meta">
+    <div class="id">jobtread.list_selections</div>
+    <div class="tag">Plans, Files, Messages &amp; Selections · R</div>
+    <div class="status ok">OK</div>
+  </td>
+  <td class="prompt">Show me all customer selection groups set up for 1 Main St.<div class="tools">pave_schema_search, pave_list_jobs, pave_schema_expand, pave_query</div></td>
+  <td class="cmp"><div class="grp"><div class="lbl">after</div><div class="m "><span>tool calls</span><b>12</b></div><div class="m bad"><span>failed</span><b>1</b></div><div class="m "><span>turns</span><b>10</b></div><div class="m "><span>time</span><b>49.2s</b></div></div><div class="grp"><div class="lbl">previous sweep (v3)</div><div class="m "><span>tool calls</span><b>20</b></div><div class="m "><span>failed</span><b>3</b></div><div class="m "><span>turns</span><b>19</b></div><div class="m "><span>time</span><b>92.2s</b></div><div class="delta good">-43.0s (-47%)</div></div></td>
+  <td class="shot"><a href="screenshots/jobtread.list_selections.png" target="_blank"><img src="screenshots/jobtread.list_selections.png" loading="lazy" alt=""></a></td>
+  <td class="shot"><a href="screenshots-v4/jobtread.list_selections.png" target="_blank"><img src="screenshots-v4/jobtread.list_selections.png" loading="lazy" alt=""></a></td>
+</tr>
+<tr>
+  <td class="meta">
+    <div class="id">jobtread.list_specifications</div>
+    <div class="tag">Plans, Files, Messages &amp; Selections · R</div>
+    <div class="status ok">OK</div>
+  </td>
+  <td class="prompt">Which budget items on 2 Central Ave are marked as specifications?<div class="tools">pave_list_jobs, pave_schema_expand, pave_query, pave_schema_search</div></td>
+  <td class="cmp"><div class="grp"><div class="lbl">after</div><div class="m "><span>tool calls</span><b>8</b></div><div class="m bad"><span>failed</span><b>1</b></div><div class="m "><span>turns</span><b>8</b></div><div class="m "><span>time</span><b>28.2s</b></div></div><div class="grp"><div class="lbl">previous sweep (v3)</div><div class="m "><span>tool calls</span><b>6</b></div><div class="m "><span>failed</span><b>0</b></div><div class="m "><span>turns</span><b>6</b></div><div class="m "><span>time</span><b>14.3s</b></div><div class="delta bad">+13.9s (97%)</div></div></td>
+  <td class="shot"><a href="screenshots/jobtread.list_specifications.png" target="_blank"><img src="screenshots/jobtread.list_specifications.png" loading="lazy" alt=""></a></td>
+  <td class="shot"><a href="screenshots-v4/jobtread.list_specifications.png" target="_blank"><img src="screenshots-v4/jobtread.list_specifications.png" loading="lazy" alt=""></a></td>
+</tr>
+<tr>
+  <td class="meta">
+    <div class="id">jobtread.list_accounts</div>
+    <div class="tag">Directory (Accounts/Contacts/Locations/Users) · R</div>
+    <div class="status ok">OK</div>
+  </td>
+  <td class="prompt">Show me all customers and vendors in JobTread, grouped by account type.<div class="tools">pave_schema_expand, pave_query</div></td>
+  <td class="cmp"><div class="grp"><div class="lbl">after</div><div class="m "><span>tool calls</span><b>9</b></div><div class="m bad"><span>failed</span><b>1</b></div><div class="m "><span>turns</span><b>7</b></div><div class="m "><span>time</span><b>72.9s</b></div><div class="m good"><span>caught local</span><b>1</b></div></div><div class="grp"><div class="lbl">previous sweep (v3)</div><div class="m "><span>tool calls</span><b>8</b></div><div class="m "><span>failed</span><b>1</b></div><div class="m "><span>turns</span><b>7</b></div><div class="m "><span>time</span><b>51.6s</b></div><div class="delta bad">+21.3s (41%)</div></div></td>
+  <td class="shot"><a href="screenshots/jobtread.list_accounts.png" target="_blank"><img src="screenshots/jobtread.list_accounts.png" loading="lazy" alt=""></a></td>
+  <td class="shot"><a href="screenshots-v4/jobtread.list_accounts.png" target="_blank"><img src="screenshots-v4/jobtread.list_accounts.png" loading="lazy" alt=""></a></td>
+</tr>
+<tr>
+  <td class="meta">
+    <div class="id">jobtread.create_account</div>
+    <div class="tag">Directory (Accounts/Contacts/Locations/Users) · W</div>
+    <div class="status ok">OK</div>
+  </td>
+  <td class="prompt">Create a new customer account for Sarah and Michael Thompson using sarah.thompson@example.com and (555) 214-7800.<div class="tools">pave_schema_expand, pave_schema_search, pave_query</div></td>
+  <td class="cmp"><div class="grp"><div class="lbl">after</div><div class="m "><span>tool calls</span><b>12</b></div><div class="m bad"><span>failed</span><b>1</b></div><div class="m "><span>turns</span><b>10</b></div><div class="m "><span>time</span><b>37.4s</b></div></div><div class="grp"><div class="lbl">previous sweep (v3)</div><div class="m "><span>tool calls</span><b>32</b></div><div class="m "><span>failed</span><b>2</b></div><div class="m "><span>turns</span><b>23</b></div><div class="m "><span>time</span><b>138.8s</b></div><div class="delta good">-101.4s (-73%)</div></div></td>
+  <td class="shot"><a href="screenshots/jobtread.create_account.png" target="_blank"><img src="screenshots/jobtread.create_account.png" loading="lazy" alt=""></a></td>
+  <td class="shot"><a href="screenshots-v4/jobtread.create_account.png" target="_blank"><img src="screenshots-v4/jobtread.create_account.png" loading="lazy" alt=""></a></td>
+</tr>
+<tr>
+  <td class="meta">
+    <div class="id">jobtread.update_account</div>
+    <div class="tag">Directory (Accounts/Contacts/Locations/Users) · W</div>
+    <div class="status ok">OK</div>
+  </td>
+  <td class="prompt">Update the Thompson customer account with their new mailing address and change Sarah Thompson’s phone number to (555) 314-8820.<div class="tools">pave_query, pave_schema_expand, pave_schema_search, pave_tutorials</div></td>
+  <td class="cmp"><div class="grp"><div class="lbl">after</div><div class="m "><span>tool calls</span><b>27</b></div><div class="m bad"><span>failed</span><b>2</b></div><div class="m "><span>turns</span><b>22</b></div><div class="m "><span>time</span><b>77s</b></div><div class="m good"><span>caught local</span><b>1</b></div></div><div class="grp"><div class="lbl">previous sweep (v3)</div><div class="m "><span>tool calls</span><b>14</b></div><div class="m "><span>failed</span><b>1</b></div><div class="m "><span>turns</span><b>9</b></div><div class="m "><span>time</span><b>37.8s</b></div><div class="delta bad">+39.2s (104%)</div></div></td>
+  <td class="shot"><a href="screenshots/jobtread.update_account.png" target="_blank"><img src="screenshots/jobtread.update_account.png" loading="lazy" alt=""></a></td>
+  <td class="shot"><a href="screenshots-v4/jobtread.update_account.png" target="_blank"><img src="screenshots-v4/jobtread.update_account.png" loading="lazy" alt=""></a></td>
+</tr>
+<tr>
+  <td class="meta">
+    <div class="id">jobtread.list_contacts</div>
+    <div class="tag">Directory (Accounts/Contacts/Locations/Users) · R</div>
+    <div class="status ok">OK</div>
+  </td>
+  <td class="prompt">Show me all contacts saved under our customer and vendor accounts.<div class="tools">pave_schema_expand, pave_query</div></td>
+  <td class="cmp"><div class="grp"><div class="lbl">after</div><div class="m "><span>tool calls</span><b>17</b></div><div class="m bad"><span>failed</span><b>1</b></div><div class="m "><span>turns</span><b>15</b></div><div class="m "><span>time</span><b>110.9s</b></div></div><div class="grp"><div class="lbl">previous sweep (v3)</div><div class="m "><span>tool calls</span><b>21</b></div><div class="m "><span>failed</span><b>3</b></div><div class="m "><span>turns</span><b>17</b></div><div class="m "><span>time</span><b>105.4s</b></div><div class="delta bad">+5.5s (5%)</div></div></td>
+  <td class="shot"><a href="screenshots/jobtread.list_contacts.png" target="_blank"><img src="screenshots/jobtread.list_contacts.png" loading="lazy" alt=""></a></td>
+  <td class="shot"><a href="screenshots-v4/jobtread.list_contacts.png" target="_blank"><img src="screenshots-v4/jobtread.list_contacts.png" loading="lazy" alt=""></a></td>
+</tr>
+<tr>
+  <td class="meta">
+    <div class="id">jobtread.create_contact</div>
+    <div class="tag">Directory (Accounts/Contacts/Locations/Users) · W</div>
+    <div class="status ok">OK</div>
+  </td>
+  <td class="prompt">Add Jenna Morales as a new contact under Rivera Painting with her email and mobile number.<div class="tools">pave_schema_expand, pave_query, pave_schema_search</div></td>
+  <td class="cmp"><div class="grp"><div class="lbl">after</div><div class="m "><span>tool calls</span><b>11</b></div><div class="m bad"><span>failed</span><b>1</b></div><div class="m "><span>turns</span><b>9</b></div><div class="m "><span>time</span><b>36s</b></div></div><div class="grp"><div class="lbl">previous sweep (v3)</div><div class="m "><span>tool calls</span><b>4</b></div><div class="m "><span>failed</span><b>0</b></div><div class="m "><span>turns</span><b>3</b></div><div class="m "><span>time</span><b>19s</b></div><div class="delta bad">+17.0s (89%)</div></div></td>
+  <td class="shot"><a href="screenshots/jobtread.create_contact.png" target="_blank"><img src="screenshots/jobtread.create_contact.png" loading="lazy" alt=""></a></td>
+  <td class="shot"><a href="screenshots-v4/jobtread.create_contact.png" target="_blank"><img src="screenshots-v4/jobtread.create_contact.png" loading="lazy" alt=""></a></td>
+</tr>
+<tr>
+  <td class="meta">
+    <div class="id">jobtread.update_contact</div>
+    <div class="tag">Directory (Accounts/Contacts/Locations/Users) · W</div>
+    <div class="status ok">OK</div>
+  </td>
+  <td class="prompt">Change Jenna Morales’s name to Jenna Morales-Santos and update her title to Project Coordinator.<div class="tools">pave_schema_expand, pave_query</div></td>
+  <td class="cmp"><div class="grp"><div class="lbl">after</div><div class="m "><span>tool calls</span><b>3</b></div><div class="m good"><span>failed</span><b>0</b></div><div class="m "><span>turns</span><b>3</b></div><div class="m "><span>time</span><b>12.5s</b></div></div><div class="grp"><div class="lbl">previous sweep (v3)</div><div class="m "><span>tool calls</span><b>11</b></div><div class="m "><span>failed</span><b>1</b></div><div class="m "><span>turns</span><b>7</b></div><div class="m "><span>time</span><b>25.8s</b></div><div class="delta good">-13.3s (-52%)</div></div></td>
+  <td class="shot"><a href="screenshots/jobtread.update_contact.png" target="_blank"><img src="screenshots/jobtread.update_contact.png" loading="lazy" alt=""></a></td>
+  <td class="shot"><a href="screenshots-v4/jobtread.update_contact.png" target="_blank"><img src="screenshots-v4/jobtread.update_contact.png" loading="lazy" alt=""></a></td>
+</tr>
+<tr>
+  <td class="meta">
+    <div class="id">jobtread.list_locations</div>
+    <div class="tag">Directory (Accounts/Contacts/Locations/Users) · R</div>
+    <div class="status ok">OK</div>
+  </td>
+  <td class="prompt">List every customer and vendor location, including the account name and full address.<div class="tools">pave_schema_expand, pave_query</div></td>
+  <td class="cmp"><div class="grp"><div class="lbl">after</div><div class="m "><span>tool calls</span><b>4</b></div><div class="m good"><span>failed</span><b>0</b></div><div class="m "><span>turns</span><b>4</b></div><div class="m "><span>time</span><b>39.1s</b></div></div><div class="grp"><div class="lbl">previous sweep (v3)</div><div class="m "><span>tool calls</span><b>7</b></div><div class="m "><span>failed</span><b>0</b></div><div class="m "><span>turns</span><b>5</b></div><div class="m "><span>time</span><b>29.2s</b></div><div class="delta bad">+9.9s (34%)</div></div></td>
+  <td class="shot"><a href="screenshots/jobtread.list_locations.png" target="_blank"><img src="screenshots/jobtread.list_locations.png" loading="lazy" alt=""></a></td>
+  <td class="shot"><a href="screenshots-v4/jobtread.list_locations.png" target="_blank"><img src="screenshots-v4/jobtread.list_locations.png" loading="lazy" alt=""></a></td>
+</tr>
+<tr>
+  <td class="meta">
+    <div class="id">jobtread.create_location</div>
+    <div class="tag">Directory (Accounts/Contacts/Locations/Users) · W</div>
+    <div class="status ok">OK</div>
+  </td>
+  <td class="prompt">Add a new warehouse location to the Metro Deck Supply account at 2450 Industrial Park Road.<div class="tools">pave_query, pave_schema_expand</div></td>
+  <td class="cmp"><div class="grp"><div class="lbl">after</div><div class="m "><span>tool calls</span><b>3</b></div><div class="m bad"><span>failed</span><b>1</b></div><div class="m "><span>turns</span><b>3</b></div><div class="m "><span>time</span><b>8.2s</b></div></div><div class="grp"><div class="lbl">previous sweep (v3)</div><div class="m "><span>tool calls</span><b>9</b></div><div class="m "><span>failed</span><b>3</b></div><div class="m "><span>turns</span><b>8</b></div><div class="m "><span>time</span><b>30.6s</b></div><div class="delta good">-22.4s (-73%)</div></div></td>
+  <td class="shot"><a href="screenshots/jobtread.create_location.png" target="_blank"><img src="screenshots/jobtread.create_location.png" loading="lazy" alt=""></a></td>
+  <td class="shot"><a href="screenshots-v4/jobtread.create_location.png" target="_blank"><img src="screenshots-v4/jobtread.create_location.png" loading="lazy" alt=""></a></td>
+</tr>
+<tr>
+  <td class="meta">
+    <div class="id">jobtread.update_location</div>
+    <div class="tag">Directory (Accounts/Contacts/Locations/Users) · W</div>
+    <div class="status ok">OK</div>
+  </td>
+  <td class="prompt">Correct Rivera Painting’s billing location ZIP code and mark it as the primary billing address.<div class="tools">pave_query, pave_schema_expand, pave_schema_search</div></td>
+  <td class="cmp"><div class="grp"><div class="lbl">after</div><div class="m "><span>tool calls</span><b>15</b></div><div class="m bad"><span>failed</span><b>5</b></div><div class="m "><span>turns</span><b>13</b></div><div class="m "><span>time</span><b>52.8s</b></div><div class="m good"><span>caught local</span><b>1</b></div></div><div class="grp"><div class="lbl">previous sweep (v3)</div><div class="m "><span>tool calls</span><b>10</b></div><div class="m "><span>failed</span><b>1</b></div><div class="m "><span>turns</span><b>8</b></div><div class="m "><span>time</span><b>36.3s</b></div><div class="delta bad">+16.5s (45%)</div></div></td>
+  <td class="shot"><a href="screenshots/jobtread.update_location.png" target="_blank"><img src="screenshots/jobtread.update_location.png" loading="lazy" alt=""></a></td>
+  <td class="shot"><a href="screenshots-v4/jobtread.update_location.png" target="_blank"><img src="screenshots-v4/jobtread.update_location.png" loading="lazy" alt=""></a></td>
+</tr>
+<tr>
+  <td class="meta">
+    <div class="id">jobtread.list_users</div>
+    <div class="tag">Directory (Accounts/Contacts/Locations/Users) · R</div>
+    <div class="status ok">OK</div>
+  </td>
+  <td class="prompt">Show me all users in our JobTread organization and which ones can be assigned to tasks.<div class="tools">pave_schema_expand, pave_query</div></td>
+  <td class="cmp"><div class="grp"><div class="lbl">after</div><div class="m "><span>tool calls</span><b>7</b></div><div class="m bad"><span>failed</span><b>1</b></div><div class="m "><span>turns</span><b>6</b></div><div class="m "><span>time</span><b>30.5s</b></div><div class="m good"><span>caught local</span><b>1</b></div></div><div class="grp"><div class="lbl">previous sweep (v3)</div><div class="m "><span>tool calls</span><b>15</b></div><div class="m "><span>failed</span><b>0</b></div><div class="m "><span>turns</span><b>11</b></div><div class="m "><span>time</span><b>67.7s</b></div><div class="delta good">-37.2s (-55%)</div></div></td>
+  <td class="shot"><a href="screenshots/jobtread.list_users.png" target="_blank"><img src="screenshots/jobtread.list_users.png" loading="lazy" alt=""></a></td>
+  <td class="shot"><a href="screenshots-v4/jobtread.list_users.png" target="_blank"><img src="screenshots-v4/jobtread.list_users.png" loading="lazy" alt=""></a></td>
+</tr>
+<tr>
+  <td class="meta">
+    <div class="id">jobtread.list_payments</div>
+    <div class="tag">Payments &amp; Units · R</div>
+    <div class="status ok">OK</div>
+  </td>
+  <td class="prompt">Show me all payments recorded in our JobTread account.<div class="tools">pave_schema_expand, pave_query</div></td>
+  <td class="cmp"><div class="grp"><div class="lbl">after</div><div class="m "><span>tool calls</span><b>6</b></div><div class="m bad"><span>failed</span><b>1</b></div><div class="m "><span>turns</span><b>5</b></div><div class="m "><span>time</span><b>21.3s</b></div><div class="m good"><span>caught local</span><b>1</b></div></div><div class="grp"><div class="lbl">previous sweep (v3)</div><div class="m "><span>tool calls</span><b>5</b></div><div class="m "><span>failed</span><b>0</b></div><div class="m "><span>turns</span><b>5</b></div><div class="m "><span>time</span><b>17.3s</b></div><div class="delta bad">+4.0s (23%)</div></div></td>
+  <td class="shot"><a href="screenshots/jobtread.list_payments.png" target="_blank"><img src="screenshots/jobtread.list_payments.png" loading="lazy" alt=""></a></td>
+  <td class="shot"><a href="screenshots-v4/jobtread.list_payments.png" target="_blank"><img src="screenshots-v4/jobtread.list_payments.png" loading="lazy" alt=""></a></td>
+</tr>
+<tr>
+  <td class="meta">
+    <div class="id">jobtread.create_payment</div>
+    <div class="tag">Payments &amp; Units · W</div>
+    <div class="status ok">OK</div>
+  </td>
+  <td class="prompt">Record a $12,500 payment received for 1 Main St from the Thompson customer account by check.<div class="tools">pave_schema_search, pave_query, pave_list_jobs, pave_schema_expand</div></td>
+  <td class="cmp"><div class="grp"><div class="lbl">after</div><div class="m "><span>tool calls</span><b>9</b></div><div class="m bad"><span>failed</span><b>2</b></div><div class="m "><span>turns</span><b>5</b></div><div class="m "><span>time</span><b>29.8s</b></div><div class="m good"><span>caught local</span><b>2</b></div></div><div class="grp"><div class="lbl">previous sweep (v3)</div><div class="m "><span>tool calls</span><b>23</b></div><div class="m "><span>failed</span><b>4</b></div><div class="m "><span>turns</span><b>16</b></div><div class="m "><span>time</span><b>74.1s</b></div><div class="delta good">-44.3s (-60%)</div></div></td>
+  <td class="shot"><a href="screenshots/jobtread.create_payment.png" target="_blank"><img src="screenshots/jobtread.create_payment.png" loading="lazy" alt=""></a></td>
+  <td class="shot"><a href="screenshots-v4/jobtread.create_payment.png" target="_blank"><img src="screenshots-v4/jobtread.create_payment.png" loading="lazy" alt=""></a></td>
+</tr>
+<tr>
+  <td class="meta">
+    <div class="id">jobtread.update_payment</div>
+    <div class="tag">Payments &amp; Units · W</div>
+    <div class="status ok">OK</div>
+  </td>
+  <td class="prompt">Update the payment on 1 Main St to show it was received by ACH instead of check, and change the payment date to August 4.<div class="tools">pave_schema_expand, pave_list_jobs, pave_query, pave_schema_search</div></td>
+  <td class="cmp"><div class="grp"><div class="lbl">after</div><div class="m "><span>tool calls</span><b>16</b></div><div class="m bad"><span>failed</span><b>2</b></div><div class="m "><span>turns</span><b>13</b></div><div class="m "><span>time</span><b>76.6s</b></div></div><div class="grp"><div class="lbl">previous sweep (v3)</div><div class="m "><span>tool calls</span><b>23</b></div><div class="m "><span>failed</span><b>4</b></div><div class="m "><span>turns</span><b>18</b></div><div class="m "><span>time</span><b>97.1s</b></div><div class="delta good">-20.5s (-21%)</div></div></td>
+  <td class="shot"><a href="screenshots/jobtread.update_payment.png" target="_blank"><img src="screenshots/jobtread.update_payment.png" loading="lazy" alt=""></a></td>
+  <td class="shot"><a href="screenshots-v4/jobtread.update_payment.png" target="_blank"><img src="screenshots-v4/jobtread.update_payment.png" loading="lazy" alt=""></a></td>
+</tr>
+<tr>
+  <td class="meta">
+    <div class="id">jobtread.list_units</div>
+    <div class="tag">Payments &amp; Units · R</div>
+    <div class="status ok">OK</div>
+  </td>
+  <td class="prompt">Show me all units of measure available in our JobTread account.<div class="tools">pave_query, pave_schema_expand</div></td>
+  <td class="cmp"><div class="grp"><div class="lbl">after</div><div class="m "><span>tool calls</span><b>3</b></div><div class="m bad"><span>failed</span><b>1</b></div><div class="m "><span>turns</span><b>4</b></div><div class="m "><span>time</span><b>9.9s</b></div><div class="m good"><span>caught local</span><b>1</b></div></div><div class="grp"><div class="lbl">previous sweep (v3)</div><div class="m "><span>tool calls</span><b>8</b></div><div class="m "><span>failed</span><b>0</b></div><div class="m "><span>turns</span><b>7</b></div><div class="m "><span>time</span><b>18.5s</b></div><div class="delta good">-8.6s (-46%)</div></div></td>
+  <td class="shot"><a href="screenshots/jobtread.list_units.png" target="_blank"><img src="screenshots/jobtread.list_units.png" loading="lazy" alt=""></a></td>
+  <td class="shot"><a href="screenshots-v4/jobtread.list_units.png" target="_blank"><img src="screenshots-v4/jobtread.list_units.png" loading="lazy" alt=""></a></td>
+</tr>
+<tr>
+  <td class="meta">
+    <div class="id">jobtread.create_unit</div>
+    <div class="tag">Payments &amp; Units · W</div>
+    <div class="status ok">OK</div>
+  </td>
+  <td class="prompt">Add Square as a new unit of measure with the abbreviation SQ.<div class="tools">pave_schema_search, pave_schema_expand, pave_query</div></td>
+  <td class="cmp"><div class="grp"><div class="lbl">after</div><div class="m "><span>tool calls</span><b>3</b></div><div class="m good"><span>failed</span><b>0</b></div><div class="m "><span>turns</span><b>4</b></div><div class="m "><span>time</span><b>14.7s</b></div></div><div class="grp"><div class="lbl">previous sweep (v3)</div><div class="m "><span>tool calls</span><b>5</b></div><div class="m "><span>failed</span><b>0</b></div><div class="m "><span>turns</span><b>5</b></div><div class="m "><span>time</span><b>15s</b></div><div class="delta good">-0.3s (-2%)</div></div></td>
+  <td class="shot"><a href="screenshots/jobtread.create_unit.png" target="_blank"><img src="screenshots/jobtread.create_unit.png" loading="lazy" alt=""></a></td>
+  <td class="shot"><a href="screenshots-v4/jobtread.create_unit.png" target="_blank"><img src="screenshots-v4/jobtread.create_unit.png" loading="lazy" alt=""></a></td>
+</tr>
+<tr>
+  <td class="meta">
+    <div class="id">jobtread.list_catalog_items</div>
+    <div class="tag">Catalog &amp; Org config · R</div>
+    <div class="status ok">OK</div>
+  </td>
+  <td class="prompt">Show me all reusable price-book items in our JobTread account.<div class="tools">pave_schema_search, pave_query, pave_schema_expand, pave_tutorials</div></td>
+  <td class="cmp"><div class="grp"><div class="lbl">after</div><div class="m "><span>tool calls</span><b>17</b></div><div class="m bad"><span>failed</span><b>4</b></div><div class="m "><span>turns</span><b>17</b></div><div class="m "><span>time</span><b>84.7s</b></div><div class="m good"><span>caught local</span><b>4</b></div></div><div class="grp"><div class="lbl">previous sweep (v3)</div><div class="m "><span>tool calls</span><b>9</b></div><div class="m "><span>failed</span><b>1</b></div><div class="m "><span>turns</span><b>8</b></div><div class="m "><span>time</span><b>30.1s</b></div><div class="delta bad">+54.6s (181%)</div></div></td>
+  <td class="shot"><a href="screenshots/jobtread.list_catalog_items.png" target="_blank"><img src="screenshots/jobtread.list_catalog_items.png" loading="lazy" alt=""></a></td>
+  <td class="shot"><a href="screenshots-v4/jobtread.list_catalog_items.png" target="_blank"><img src="screenshots-v4/jobtread.list_catalog_items.png" loading="lazy" alt=""></a></td>
+</tr>
+<tr>
+  <td class="meta">
+    <div class="id">jobtread.list_custom_fields</div>
+    <div class="tag">Catalog &amp; Org config · R</div>
+    <div class="status ok">OK</div>
+  </td>
+  <td class="prompt">What custom fields are available for jobs, accounts, and contacts?<div class="tools">pave_schema_search, pave_query</div></td>
+  <td class="cmp"><div class="grp"><div class="lbl">after</div><div class="m "><span>tool calls</span><b>2</b></div><div class="m good"><span>failed</span><b>0</b></div><div class="m "><span>turns</span><b>3</b></div><div class="m "><span>time</span><b>10.2s</b></div></div><div class="grp"><div class="lbl">previous sweep (v3)</div><div class="m "><span>tool calls</span><b>7</b></div><div class="m "><span>failed</span><b>0</b></div><div class="m "><span>turns</span><b>5</b></div><div class="m "><span>time</span><b>28.1s</b></div><div class="delta good">-17.9s (-64%)</div></div></td>
+  <td class="shot"><a href="screenshots/jobtread.list_custom_fields.png" target="_blank"><img src="screenshots/jobtread.list_custom_fields.png" loading="lazy" alt=""></a></td>
+  <td class="shot"><a href="screenshots-v4/jobtread.list_custom_fields.png" target="_blank"><img src="screenshots-v4/jobtread.list_custom_fields.png" loading="lazy" alt=""></a></td>
+</tr>
+<tr>
+  <td class="meta">
+    <div class="id">jobtread.list_custom_field_values</div>
+    <div class="tag">Catalog &amp; Org config · R</div>
+    <div class="status ok">OK</div>
+  </td>
+  <td class="prompt">List the custom-field values on the kitchen cabinets cost item for 2 Central Ave.<div class="tools">pave_query</div></td>
+  <td class="cmp"><div class="grp"><div class="lbl">after</div><div class="m "><span>tool calls</span><b>3</b></div><div class="m good"><span>failed</span><b>0</b></div><div class="m "><span>turns</span><b>4</b></div><div class="m "><span>time</span><b>13s</b></div></div><div class="grp"><div class="lbl">previous sweep (v3)</div><div class="m "><span>tool calls</span><b>9</b></div><div class="m "><span>failed</span><b>1</b></div><div class="m "><span>turns</span><b>8</b></div><div class="m "><span>time</span><b>33.8s</b></div><div class="delta good">-20.8s (-62%)</div></div></td>
+  <td class="shot"><a href="screenshots/jobtread.list_custom_field_values.png" target="_blank"><img src="screenshots/jobtread.list_custom_field_values.png" loading="lazy" alt=""></a></td>
+  <td class="shot"><a href="screenshots-v4/jobtread.list_custom_field_values.png" target="_blank"><img src="screenshots-v4/jobtread.list_custom_field_values.png" loading="lazy" alt=""></a></td>
+</tr>
+<tr>
+  <td class="meta">
+    <div class="id">jobtread.list_roles</div>
+    <div class="tag">Catalog &amp; Org config · R</div>
+    <div class="status ok">OK</div>
+  </td>
+  <td class="prompt">What roles can we assign to users, and what is each role called?<div class="tools">pave_schema_expand, pave_query</div></td>
+  <td class="cmp"><div class="grp"><div class="lbl">after</div><div class="m "><span>tool calls</span><b>2</b></div><div class="m good"><span>failed</span><b>0</b></div><div class="m "><span>turns</span><b>3</b></div><div class="m "><span>time</span><b>10.6s</b></div></div><div class="grp"><div class="lbl">previous sweep (v3)</div><div class="m "><span>tool calls</span><b>5</b></div><div class="m "><span>failed</span><b>0</b></div><div class="m "><span>turns</span><b>4</b></div><div class="m "><span>time</span><b>11.4s</b></div><div class="delta good">-0.8s (-7%)</div></div></td>
+  <td class="shot"><a href="screenshots/jobtread.list_roles.png" target="_blank"><img src="screenshots/jobtread.list_roles.png" loading="lazy" alt=""></a></td>
+  <td class="shot"><a href="screenshots-v4/jobtread.list_roles.png" target="_blank"><img src="screenshots-v4/jobtread.list_roles.png" loading="lazy" alt=""></a></td>
+</tr>
+<tr>
+  <td class="meta">
+    <div class="id">jobtread.list_dashboards</div>
+    <div class="tag">Catalog &amp; Org config · R</div>
+    <div class="status ok">OK</div>
+  </td>
+  <td class="prompt">What dashboards have been created for our team, and what is each one called?<div class="tools">pave_query</div></td>
+  <td class="cmp"><div class="grp"><div class="lbl">after</div><div class="m "><span>tool calls</span><b>1</b></div><div class="m good"><span>failed</span><b>0</b></div><div class="m "><span>turns</span><b>2</b></div><div class="m "><span>time</span><b>4.5s</b></div></div><div class="grp"><div class="lbl">previous sweep (v3)</div><div class="m "><span>tool calls</span><b>5</b></div><div class="m "><span>failed</span><b>0</b></div><div class="m "><span>turns</span><b>5</b></div><div class="m "><span>time</span><b>11.9s</b></div><div class="delta good">-7.4s (-62%)</div></div></td>
+  <td class="shot"><a href="screenshots/jobtread.list_dashboards.png" target="_blank"><img src="screenshots/jobtread.list_dashboards.png" loading="lazy" alt=""></a></td>
+  <td class="shot"><a href="screenshots-v4/jobtread.list_dashboards.png" target="_blank"><img src="screenshots-v4/jobtread.list_dashboards.png" loading="lazy" alt=""></a></td>
+</tr>
+<tr>
+  <td class="meta">
+    <div class="id">jobtread.list_workflows</div>
+    <div class="tag">Catalog &amp; Org config · R</div>
+    <div class="status ok">OK</div>
+  </td>
+  <td class="prompt">What automated workflows are currently set up, and which ones are active?<div class="tools">pave_schema_expand, pave_query</div></td>
+  <td class="cmp"><div class="grp"><div class="lbl">after</div><div class="m "><span>tool calls</span><b>3</b></div><div class="m good"><span>failed</span><b>0</b></div><div class="m "><span>turns</span><b>4</b></div><div class="m "><span>time</span><b>9.6s</b></div></div><div class="grp"><div class="lbl">previous sweep (v3)</div><div class="m "><span>tool calls</span><b>5</b></div><div class="m "><span>failed</span><b>0</b></div><div class="m "><span>turns</span><b>4</b></div><div class="m "><span>time</span><b>8.8s</b></div><div class="delta bad">+0.8s (9%)</div></div></td>
+  <td class="shot"><a href="screenshots/jobtread.list_workflows.png" target="_blank"><img src="screenshots/jobtread.list_workflows.png" loading="lazy" alt=""></a></td>
+  <td class="shot"><a href="screenshots-v4/jobtread.list_workflows.png" target="_blank"><img src="screenshots-v4/jobtread.list_workflows.png" loading="lazy" alt=""></a></td>
+</tr>
+<tr>
+  <td class="meta">
+    <div class="id">row 67</div>
+    <div class="tag"></div>
+    <div class="status skip">—</div>
+  </td>
+  <td class="prompt"></td>
+  <td class="cmp"><div class="nobase">not re-run</div></td>
+  <td class="shot"><div class="none">no before image</div></td>
+  <td class="shot"><div class="none">not re-run</div></td>
+</tr>
+<tr>
+  <td class="meta">
+    <div class="id">multiple</div>
+    <div class="tag">Multi-Tool Call Prompts</div>
+    <div class="status ok">OK</div>
+  </td>
+  <td class="prompt">Pull a report showing all my pending contracts that are at least five days old. Give me the customer name, job name and number, and the pending amount<div class="tools">pave_schema_expand, pave_schema_search, pave_query</div></td>
+  <td class="cmp"><div class="grp"><div class="lbl">after</div><div class="m "><span>tool calls</span><b>9</b></div><div class="m good"><span>failed</span><b>0</b></div><div class="m "><span>turns</span><b>7</b></div><div class="m "><span>time</span><b>42s</b></div></div><div class="grp"><div class="lbl">previous sweep (v3)</div><div class="m "><span>tool calls</span><b>12</b></div><div class="m "><span>failed</span><b>0</b></div><div class="m "><span>turns</span><b>8</b></div><div class="m "><span>time</span><b>50.8s</b></div><div class="delta good">-8.8s (-17%)</div></div><div class="grp"><div class="lbl">sheet baseline</div><div class="m "><span>tool calls</span><b>31</b></div><div class="m "><span>time</span><b>181s</b></div><div class="delta good">-139.0s (-77%)</div></div></td>
+  <td class="shot"><a href="screenshots/multiple-row68.png" target="_blank"><img src="screenshots/multiple-row68.png" loading="lazy" alt=""></a></td>
+  <td class="shot"><a href="screenshots-v4/multiple.png" target="_blank"><img src="screenshots-v4/multiple.png" loading="lazy" alt=""></a></td>
+</tr>
+<tr>
+  <td class="meta">
+    <div class="id">multiple</div>
+    <div class="tag">Multi-Tool Call Prompts</div>
+    <div class="status ok">OK</div>
+  </td>
+  <td class="prompt">Which of my open jobs look like problem jobs on cash flow or profitability? Walk me through the budget.&quot;
+&quot;Based on lead source, where do I tend to generate the most revenue or profit?<div class="tools">pave_list_jobs, pave_schema_search, pave_schema_expand, pave_tutorials, pave_query</div></td>
+  <td class="cmp"><div class="grp"><div class="lbl">after</div><div class="m "><span>tool calls</span><b>61</b></div><div class="m bad"><span>failed</span><b>9</b></div><div class="m "><span>turns</span><b>28</b></div><div class="m "><span>time</span><b>700.6s</b></div><div class="m good"><span>caught local</span><b>6</b></div></div><div class="grp"><div class="lbl">previous sweep (v3)</div><div class="m "><span>tool calls</span><b>55</b></div><div class="m "><span>failed</span><b>9</b></div><div class="m "><span>turns</span><b>35</b></div><div class="m "><span>time</span><b>625.4s</b></div><div class="delta bad">+75.2s (12%)</div></div><div class="grp"><div class="lbl">sheet baseline</div><div class="m "><span>tool calls</span><b>64</b></div><div class="m "><span>time</span><b>426s</b></div><div class="delta bad">+274.6s (64%)</div></div></td>
+  <td class="shot"><a href="screenshots/multiple-row69.png" target="_blank"><img src="screenshots/multiple-row69.png" loading="lazy" alt=""></a></td>
+  <td class="shot"><a href="screenshots-v4/multiple-row69.png" target="_blank"><img src="screenshots-v4/multiple-row69.png" loading="lazy" alt=""></a></td>
+</tr>
+<tr>
+  <td class="meta">
+    <div class="id">multiple</div>
+    <div class="tag">Multi-Tool Call Prompts</div>
+    <div class="status ok">OK</div>
+  </td>
+  <td class="prompt">Based on lead source, where do I tend to generate the most revenue or profit?&quot;
+&quot;I have $25,000 in the bank. Do I have enough incoming invoices next month to cover the bills I owe next month?<div class="tools">pave_schema_search, pave_query, pave_schema_expand, pave_tutorials</div></td>
+  <td class="cmp"><div class="grp"><div class="lbl">after</div><div class="m "><span>tool calls</span><b>37</b></div><div class="m bad"><span>failed</span><b>6</b></div><div class="m "><span>turns</span><b>22</b></div><div class="m "><span>time</span><b>181.6s</b></div><div class="m good"><span>caught local</span><b>4</b></div></div><div class="grp"><div class="lbl">previous sweep (v3)</div><div class="m "><span>tool calls</span><b>41</b></div><div class="m "><span>failed</span><b>4</b></div><div class="m "><span>turns</span><b>23</b></div><div class="m "><span>time</span><b>200.4s</b></div><div class="delta good">-18.8s (-9%)</div></div><div class="grp"><div class="lbl">sheet baseline</div><div class="m "><span>tool calls</span><b>65</b></div><div class="m "><span>time</span><b>415s</b></div><div class="delta good">-233.4s (-56%)</div></div></td>
+  <td class="shot"><a href="screenshots/multiple-row70.png" target="_blank"><img src="screenshots/multiple-row70.png" loading="lazy" alt=""></a></td>
+  <td class="shot"><a href="screenshots-v4/multiple-row70.png" target="_blank"><img src="screenshots-v4/multiple-row70.png" loading="lazy" alt=""></a></td>
+</tr>
+<tr>
+  <td class="meta">
+    <div class="id">multiple</div>
+    <div class="tag">Multi-Tool Call Prompts</div>
+    <div class="status skip">—</div>
+  </td>
+  <td class="prompt">For each pending proposal, post a message tagging the customer reminding them it's still waiting on their review</td>
+  <td class="cmp"><div class="nobase">not re-run</div></td>
+  <td class="shot"><a href="screenshots/multiple-row71.png" target="_blank"><img src="screenshots/multiple-row71.png" loading="lazy" alt=""></a></td>
+  <td class="shot"><div class="none">not re-run</div></td>
+</tr>
+<tr>
+  <td class="meta">
+    <div class="id">multiple</div>
+    <div class="tag">Multi-Tool Call Prompts</div>
+    <div class="status ok">OK</div>
+  </td>
+  <td class="prompt">A prospect wants a two-month kitchen remodel started by September. Given my history of kitchen remodel schedules and my current pipeline, is that feasible?<div class="tools">pave_list_jobs, pave_query</div></td>
+  <td class="cmp"><div class="grp"><div class="lbl">after</div><div class="m "><span>tool calls</span><b>14</b></div><div class="m bad"><span>failed</span><b>6</b></div><div class="m "><span>turns</span><b>12</b></div><div class="m "><span>time</span><b>88.2s</b></div><div class="m good"><span>caught local</span><b>4</b></div></div><div class="grp"><div class="lbl">previous sweep (v3)</div><div class="m "><span>tool calls</span><b>14</b></div><div class="m "><span>failed</span><b>3</b></div><div class="m "><span>turns</span><b>11</b></div><div class="m "><span>time</span><b>178.2s</b></div><div class="delta good">-90.0s (-51%)</div></div><div class="grp"><div class="lbl">sheet baseline</div><div class="m "><span>tool calls</span><b>21</b></div><div class="m "><span>time</span><b>159s</b></div><div class="delta good">-70.8s (-45%)</div></div></td>
+  <td class="shot"><a href="screenshots/multiple-row72.png" target="_blank"><img src="screenshots/multiple-row72.png" loading="lazy" alt=""></a></td>
+  <td class="shot"><a href="screenshots-v4/multiple-row72.png" target="_blank"><img src="screenshots-v4/multiple-row72.png" loading="lazy" alt=""></a></td>
+</tr>
+</table>

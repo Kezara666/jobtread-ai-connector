@@ -1,2 +1,31 @@
 node_modules/
 .env
+
+# Secrets left over from the removed OAuth flow. These are currently tracked;
+# untrack them with `git rm --cached` and rotate the token.
+.jobtread-tokens.json
+.jobtread-client.json
+
+# generated/ is deliberately NOT ignored: the server loads it at boot, and
+# rebuilding needs both network access and a live grant key. Committing it keeps
+# a fresh clone bootable and deploys credential-free. Refresh it with
+# `npm run build:schema` whenever the JobTread schema changes.
+.pave-schema-cache.json
+
+# Run telemetry.
+metrics/
+
+# Verification-harness output.
+screenshots/
+previews/
+report.html
+*.log
+*.xlsx
+
+.DS_Store
+screenshots-v2/
+metrics/
+generated/
+previews/
+*.png
+*.csv
