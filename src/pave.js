@@ -150,9 +150,12 @@ export class PaveClient {
    * below, but the caller can pass a schema-aware one — this module stays free
    * of any schema dependency, so the knowledge is injected rather than imported.
    */
-  constructor({ grantKey, endpoint = ENDPOINT, timeZone, timeoutMs = 30_000, maxRetries = 3, prepare = injectIds }) {
+  constructor({
+    grantKey, endpoint = ENDPOINT, timeZone, timeoutMs = 30_000, maxRetries = 3,
+    prepare = injectIds, notify = false,
+  }) {
     if (!grantKey) throw new PaveError('A grant key is required.');
-    Object.assign(this, { grantKey, endpoint, timeZone, timeoutMs, maxRetries, prepare });
+    Object.assign(this, { grantKey, endpoint, timeZone, timeoutMs, maxRetries, prepare, notify });
   }
 
   /**
@@ -164,7 +167,22 @@ export class PaveClient {
     const { $: callerArgs, ...fields } = prepared;
     const envelope = {
       query: {
-        $: { grantKey: this.grantKey, ...(this.timeZone && { timeZone: this.timeZone }), ...callerArgs },
+        $: {
+          grantKey: this.grantKey,
+          ...(this.timeZone && { timeZone: this.timeZone }),
+          ...callerArgs,
+          // Last, so it cannot be overridden from a selection. `notify` defaults
+          // to TRUE at the API, and a write to a task emails the assigned
+          // subcontractor — so a missing or model-supplied value must never be
+          // what decides whether a real person gets paged. Only the operator,
+          // via PAVE_NOTIFY, turns this on.
+          //
+          // It sits at the envelope level deliberately: just 7 of 127 mutations
+          // declare their own `notify` field, and createDocument, createComment
+          // and createJob are among those that do not. Per-mutation injection
+          // would leave exactly the customer-visible ones uncovered.
+          notify: this.notify,
+        },
         ...fields,
       },
     };

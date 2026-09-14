@@ -173,6 +173,36 @@ function buildRequest(messages, withThinking, allowTools) {
   };
 }
 
+/**
+ * How much replayed conversation to carry forward. Tool results are capped at
+ * 20k characters each, so a long research thread would otherwise grow past the
+ * point where resending it every turn is sensible.
+ */
+const TRANSCRIPT_MAX_CHARS = Number(process.env.PAVE_TRANSCRIPT_MAX_CHARS || 120_000);
+
+/**
+ * Bounds the transcript without corrupting it.
+ *
+ * A `tool_result` block must be preceded by the `tool_use` block it answers, and
+ * thinking blocks have to travel with the tool_use blocks they accompanied — so
+ * turns cannot be dropped individually. This drops whole exchanges from the
+ * front instead: an exchange starts at a plain user message, and everything
+ * after it belongs to that exchange until the next one begins.
+ *
+ * Losing the oldest exchange degrades gracefully; splitting a tool_use from its
+ * tool_result does not — the API rejects the request outright.
+ */
+function trimTranscript(turns, maxChars = TRANSCRIPT_MAX_CHARS) {
+  if (JSON.stringify(turns).length <= maxChars) return turns;
+  const out = [...turns];
+  const startsExchange = (t) => t.role === 'user' && typeof t.content === 'string';
+  while (out.length > 2 && JSON.stringify(out).length > maxChars) {
+    out.shift();
+    while (out.length > 2 && !startsExchange(out[0])) out.shift();
+  }
+  return out;
+}
+
 app.post('/chat', async (req, res) => {
   if (!isConfigured) {
     return res.status(400).json({ error: 'PAVE_GRANT_KEY is not set. Add it to .env and restart.' });
@@ -270,7 +300,12 @@ app.post('/chat', async (req, res) => {
       const toolUses = response.content.filter((b) => b.type === 'tool_use');
       const isFinal = response.stop_reason !== 'tool_use' || toolUses.length === 0;
       collect(response, turn + 1, isFinal);
-      if (isFinal) break;
+      if (isFinal) {
+        // The answering turn belongs in the transcript too, otherwise the next
+        // question replays the tool results without the conclusion drawn from them.
+        working.push({ role: 'assistant', content: response.content });
+        break;
+      }
 
       // Pushed whole and unmodified: thinking blocks must travel back alongside
       // the tool_use blocks they accompanied or the API rejects the turn.
@@ -329,7 +364,14 @@ app.post('/chat', async (req, res) => {
       schemaFallbacks: schemaStatus.fallbacks - fallbacksBefore,
     });
     console.log(formatRun(metrics));
-    res.json({ text: textParts.join('\n\n'), thinking, toolCalls, stopReason, metrics });
+    res.json({
+      text: textParts.join('\n\n'),
+      thinking,
+      toolCalls,
+      stopReason,
+      metrics,
+      transcript: trimTranscript(working),
+    });
   } catch (err) {
     const metrics = await run.finish({
       stopReason: 'error',

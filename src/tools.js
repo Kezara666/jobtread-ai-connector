@@ -54,6 +54,9 @@ function getClient() {
     grantKey: GRANT_KEY,
     endpoint: process.env.PAVE_ENDPOINT, // undefined -> the real API
     timeZone: process.env.PAVE_TIME_ZONE,
+    // Opt-in, never opt-out: PAVE_NOTIFY=true is the only way a write reaches a
+    // subcontractor's inbox. The API's own default is true.
+    notify: process.env.PAVE_NOTIFY === 'true',
     // With the artifact loaded, id injection consults the schema instead of
     // guessing from shape. Cold, this falls through to the heuristic default.
     ...(schema.isLoaded && { prepare: schema.injectIdsUsingSchema }),
@@ -243,6 +246,45 @@ async function runTool(name, input) {
 }
 
 /**
+ * The notice appended to a cut-off result.
+ *
+ * The old wording ("result too large, narrow the selection") told the model to
+ * act but not what it was missing, so a truncated payload read like a complete
+ * one and got summarised, counted and totalled as if it were whole. That is the
+ * same failure as having no data at all: the model fills a gap it cannot see.
+ *
+ * Saying how much is missing, and naming the operations that are now invalid,
+ * is what stops a partial page being reported as the full set.
+ */
+function truncationNotice(full, value) {
+  const shown = Math.round((MAX_RESULT_CHARS / full.length) * 100);
+  const counted = countRows(value);
+  const rows = counted === null ? '' : ` The portion shown holds ${counted} rows, and there are more beyond it.`;
+  return (
+    `... [TRUNCATED \u2014 this result is INCOMPLETE. You are seeing roughly ${shown}% of it ` +
+    `(${MAX_RESULT_CHARS.toLocaleString()} of ${full.length.toLocaleString()} characters).${rows}\n` +
+    'Do NOT count, total, or summarise from what is shown \u2014 the numbers would be wrong and any list ' +
+    'you produce would be missing rows. Re-run with server-side aggregation instead: ' +
+    '{"$": {"group": {"by": [["<field>"]], "aggs": {"n": {"count": "id"}, "total": {"sum": "<field>"}}}}} ' +
+    'makes the API compute the answer and returns a fraction of the size. Or narrow it with `where` and a smaller `size`.]'
+  );
+}
+
+/** Largest `nodes` array in a result, so the notice can say how many rows are shown. */
+function countRows(value, depth = 0) {
+  if (depth > 6 || !value || typeof value !== 'object') return null;
+  let best = null;
+  for (const [key, child] of Object.entries(value)) {
+    if (key === 'nodes' && Array.isArray(child)) best = Math.max(best ?? 0, child.length);
+    else if (child && typeof child === 'object') {
+      const found = countRows(child, depth + 1);
+      if (found !== null) best = Math.max(best ?? 0, found);
+    }
+  }
+  return best;
+}
+
+/**
  * Runs one tool call. Never throws: an error is returned as a tool result so the
  * model reads it and corrects itself on the next turn, which is the whole reason
  * Pave's messages (the id rule, auth, rate limits) are worth preserving.
@@ -251,11 +293,17 @@ export async function executeTool(name, input) {
   const startedAt = Date.now();
   try {
     const value = await runTool(name, input ?? {});
-    let text = JSON.stringify(value ?? null, null, 2);
-    if (text.length > MAX_RESULT_CHARS) {
-      text = `${text.slice(0, MAX_RESULT_CHARS)}\n... [truncated: result too large, narrow the selection or use count/sum/group]`;
-    }
-    return { isError: false, content: value ?? null, text, durationMs: Date.now() - startedAt, rejectedLocally: false };
+    const full = JSON.stringify(value ?? null, null, 2);
+    const truncated = full.length > MAX_RESULT_CHARS;
+    const text = truncated ? `${full.slice(0, MAX_RESULT_CHARS)}\n${truncationNotice(full, value)}` : full;
+    return {
+      isError: false,
+      content: value ?? null,
+      text,
+      truncated,
+      durationMs: Date.now() - startedAt,
+      rejectedLocally: false,
+    };
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     return {
@@ -365,7 +413,18 @@ ${ALLOW_DELETES
 - Before writing, confirm you have every required field. Use pave_schema_expand on the mutation (e.g. root.createJob) to check its inputs instead of guessing.
 - Never invent ids. Resolve real ones by querying first.
 - If the user's request is ambiguous about what to change, ask one clarifying question before writing.
-- After a successful write, state exactly what you created or changed, including the id.`;
+- After a successful write, state exactly what you created or changed, including the id.
+
+Documents (proposals, change orders, invoices, vendor bills, vendor orders) are all createDocument. They share one shape, and every part of it has been verified:
+- "type" is one of bidRequest, customerInvoice, customerOrder, vendorBill, vendorOrder. "name" MUST match the type: customerOrder takes "Proposal", "Selections" or "Change Order"; vendorBill takes "Bill" or "Expense". A change order is type customerOrder with name "Change Order".
+- Line items are a FLAT object with "_type": "costItem" — not {"newCostItem": {...}}, and not "_type": "newCostItem". The schema variant is called newCostItem but the constant it requires is "costItem". Use "_type": "costGroup" for a group. Add an "id" to reference an existing item instead of creating one.
+- A new cost item needs both costCodeId and costTypeId.
+- "taxRate" is required and must be non-null. It is a RATE between 0 and 1, not a percentage.
+- Provide either "dueDate" or "dueDays", never both — supplying both is rejected.
+- "jobLocationName" (or jobLocationAddress) and "fromName" are required.
+- "status" is only settable on updateDocument; createDocument rejects it.
+- Read the result back through "createdDocument". The money fields are "price" and "cost" — there is no "totalCost". There is no "updatedDocument": after updateDocument, re-query {"document":{"$":{"id":"..."}}}.
+A complete create is one call, e.g. {"createDocument":{"$":{"jobId":"...","accountId":"...","type":"customerOrder","name":"Change Order","taxRate":0,"dueDays":30,"fromName":"...","toName":"...","jobLocationName":"...","lineItems":[{"_type":"costItem","name":"...","quantity":1,"unitPrice":2400,"unitCost":2000,"costCodeId":"...","costTypeId":"..."}]},"createdDocument":{"id":{},"name":{},"price":{}}}}`;
 
 const READ_ONLY_GUIDANCE = `
 
@@ -389,6 +448,7 @@ How the Pave API works:
 - Relative dates are ISO8601 durations: {"datetime": {"fromNow": "-P5D"}} for five days ago, "-P1M" for a month. "-5 days" is rejected.
 - size is capped at 100. For more, page with "page" and read "nextPage".
 - For totals and counts, use server-side count/sum/min/max/avg or group. Never fetch all rows to count them yourself.
+- When asked for records "under" or "across" a parent (all contacts under our accounts, every task on our jobs), query the ORGANIZATION-level collection and select the parent as a field — {"organization":{"contacts":{"nodes":{"name":{},"account":{"name":{},"type":{}}}}}}. Do not iterate the parents and query each one: 190 contacts across 549 accounts is 2 paged calls that way and 13+ the other.
 
 Workflow:
 1. Call pave_whoami first if you need the organization id.

@@ -933,7 +933,21 @@
         }
 
         const reply = data.text || '(No text response)';
-        history.push({ role: 'assistant', content: reply });
+
+        // Replay the server's transcript rather than our own prose.
+        //
+        // Storing only the written answer loses the tool calls and their
+        // results, so a follow-up ("sort that by date") has nothing to work
+        // from but the previous summary — and a summary reads like a complete
+        // record even when it showed three of six rows. The model then fills
+        // the gap confidently and wrongly. The transcript carries the actual
+        // data forward, so reshaping a previous answer works on real rows.
+        if (Array.isArray(data.transcript) && data.transcript.length > 0) {
+          history.length = 0;
+          history.push(...data.transcript);
+        } else {
+          history.push({ role: 'assistant', content: reply });
+        }
         appendMessage({
           role: 'assistant',
           text: reply,

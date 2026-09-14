@@ -179,7 +179,8 @@ function buildHtml(body, results, totals, previous = new Map()) {
 <p class="sub">${totals.ran} row(s) re-run · generated ${new Date().toISOString()}</p>
 <div class="cards">
   ${card('rows re-run', totals.ran, `${totals.ok} OK`)}
-  ${card('tool calls', totals.calls, `${totals.failed} failed · ${totals.failRate}%`)}
+  ${card('tool calls', totals.calls)}
+  ${card('failed calls', totals.failed, `${totals.failRate}% of calls`)}
   ${card('turns', totals.turns, `${totals.turnsAvg} avg/row`)}
   ${card('total time', `${totals.mins}m`, `${totals.secsAvg}s avg/row`)}
   ${card('caught locally', totals.caught, 'rejected pre-flight')}
@@ -233,7 +234,11 @@ async function main() {
   console.log(`CHECKLIST SWEEP — ${ran.length} rows run`);
   console.log(line);
   console.log(`  status        ${Object.entries(byStatus).map(([k, v]) => `${k} ${v}`).join(' · ')}`);
-  console.log(`  tool calls    ${sum('calls')} total, ${sum('failed')} failed (${(sum('failed') / Math.max(sum('calls'), 1) * 100).toFixed(1)}%)`);
+  // Absolute failures lead. The rate is a ratio of two moving numbers: when
+  // total calls fall faster than failures, the percentage rises even though
+  // fewer things broke. Reporting the rate alone invites exactly that misread.
+  console.log(`  tool calls    ${sum('calls')} total`);
+  console.log(`  failed        ${sum('failed')}  (${(sum('failed') / Math.max(sum('calls'), 1) * 100).toFixed(1)}% of calls)`);
   console.log(`  turns         ${sum('turns')} total, ${(sum('turns') / ran.length).toFixed(1)} avg/row`);
   console.log(`  duration      ${(sum('seconds') / 60).toFixed(1)} min total, ${(sum('seconds') / ran.length).toFixed(1)}s avg/row`);
   console.log(`  caught local  ${sum('caught')} selections rejected before the network`);
